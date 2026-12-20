@@ -2,6 +2,14 @@
 
 Preprint and reproducibility bundle. Author: **Benjamin Banker Kallman** (`0x888.art@gmail.com`). Date: December 20, 2026.
 
+## Permanent identifier (Zenodo)
+
+| Item | Value |
+|---|---|
+| DOI | [10.5281/zenodo.25451504](https://doi.org/10.5281/zenodo.25451504) |
+| Zenodo record | https://zenodo.org/records/25451504 |
+| Concept DOI (all versions) | [10.5281/zenodo.25451503](https://doi.org/10.5281/zenodo.25451503) |
+
 ## Abstract
 
 Let t = q - 1. We study the dependence on the choice of framing (etale coordinates) of integral q-de Rham and q-Hodge complexes at the prime p = 2, in the setting of Wagner's comparison between q-de Rham cohomology and topological Hochschild homology over ku. Working with (2,t)-completed q-divided power envelopes in the sense of Bhatt-Scholze, and never inverting 2, we prove: the canonical q-crystalline comparison for the translation on A^1 and the shear on A^2 equals the integral q-Pochhammer map Phi_all in the (2,t)-complete derived category; the integral filtered 0-cell on coordinate A^n is unique up to filtered homotopy, for every n >= 1 and every prime p; an explicit all-orders rational filtered homotopy H between the rationalized comparison and Phi_all on A^1 and A^2, with uniform p-adic denominator bounds that make H extend continuously to S_p^[1/p][[t]]; an explicit chain-level ambiguity of such filtered rational homotopies on A^2; exact etale delta-lifts and an explicit 2-integral comparison modulo t^2 on a curved Artin-Schreier chart; and explicit filtered Cech framing obstructions t dx, t d(xy) and t d(x(1+y)z). We also audit the proofs of Wagner's Theorem 6.10, Lemma 6.13 and Remark 6.14 at p = 2. The printed statement of Lemma 6.13 is a module isomorphism; we supply the missing multiplicativity by a static-subring argument and deduce that Remark 6.14 identifies Wagner's filtered E_infinity-structure with the totalization of the cosimplicial filtered q-divided power envelopes at p = 2. Consequently, at p = 2 the unfiltered E_infinity-structure is framing-independent, the underlying filtered modules are framing-independent in the cases treated, while the filtered multiplicative (E_2) structure is framing-dependent already in dimension one.
@@ -60,8 +68,8 @@ The verifiers certify finite instances with exact arithmetic. They do not replac
 
 | File | SHA-256 |
 |---|---|
-| framing_dependence_q_derham_p2.tex | ec4089169d5468b507c7b14afb55b2c09f862767e1ac3982c56bb4f91cc9c1d2 |
-| framing_dependence_q_derham_p2.pdf | 460db62ca5584a28cb565fc10886eaad5c2ba1918ff496aee7f399ad704f67b4 |
+| framing_dependence_q_derham_p2.tex | 814cb554fec41dfa139d08b6adccd84caae1b02f1c3827781a678491c9df54db |
+| framing_dependence_q_derham_p2.pdf | c4bd19a6cc58177c3150a72ed5272184cf1e0288588a79f17e67db083f85e80b |
 | run_all_verifiers.sh | 4a2d4e92a14c135fe19d648e24572c476df416b48931f918e7f04941e7e7d6af |
 | verifiers/verify_run90b_qpd_closure_and_neg_control.py | ca990ddf5c6e9954fcfe8177f629a7d64dee90cb6f2af56b59a43274c2a53fd0 |
 | verifiers/verify_run90c_erratum.py | ab16e5633badfba6ff43ca1a1c1f493b9128857c6901bfdcdaca2c991cb6192f |

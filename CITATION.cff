@@ -8,6 +8,15 @@ authors:
     email: "0x888.art@gmail.com"
 version: "1.0.0"
 date-released: "2026-12-20"
+doi: "10.5281/zenodo.25451504"
+url: "https://zenodo.org/records/25451504"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25451504"
+    description: "Zenodo DOI for version 1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25451503"
+    description: "Zenodo concept DOI (all versions)"
 license: CC-BY-4.0
 abstract: >-
   Integral q-de Rham and q-Hodge complexes at p = 2: integral shear and
@@ -27,6 +36,8 @@ preferred-citation:
   title: "Framing Dependence, Canonical Comparisons, and Multiplicative Obstructions in Integral q-de Rham Cohomology at p = 2"
   authors:
     - family-names: "Kallman"
-    given-names: "Benjamin Banker"
-    email: "0x888.art@gmail.com"
+      given-names: "Benjamin Banker"
+      email: "0x888.art@gmail.com"
   year: 2026
+  doi: "10.5281/zenodo.25451504"
+  url: "https://zenodo.org/records/25451504"
