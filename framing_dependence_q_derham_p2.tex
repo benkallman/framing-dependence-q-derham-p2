@@ -1,0 +1,1066 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cL}{\mathbb{L}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Sph}{\mathbb{S}}
+\newcommand{\fil}{\operatorname{fil}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\RHom}{\operatorname{RHom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\THH}{\operatorname{THH}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\ku}{\mathrm{ku}}
+\newcommand{\dR}{\mathrm{dR}}
+\newcommand{\qHdg}{\mathrm{qHdg}}
+\newcommand{\Hdg}{\mathrm{Hdg}}
+\newcommand{\ev}{\mathrm{ev}}
+\newcommand{\all}{\mathrm{all}}
+\newcommand{\naive}{\mathrm{naive}}
+\newcommand{\AniAlg}{\mathrm{AniAlg}}
+\newcommand{\comp}{\mathrm{comp}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\Fil}{\mathrm{Fil}}
+\newcommand{\DAlg}{\mathrm{DAlg}}
+\newcommand{\CAlg}{\mathrm{CAlg}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Kos}{\mathrm{Kos}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\vp}{v_p}
+\newcommand{\Phiall}{\Phi_{\all}}
+\newcommand{\Thetarat}{\Theta_{\mathrm{rat}}}
+\newcommand{\qint}[1]{[#1]_q}
+\newcommand{\qder}{q\partial}
+\newcommand{\ddq}[1]{d_{q,#1}}
+\newcommand{\sq}{\square}
+\DeclareMathOperator{\GL}{GL}
+
+\title[Framing dependence in integral $q$-de Rham cohomology at $p=2$]{Framing Dependence, Canonical Comparisons, and Multiplicative Obstructions in Integral $q$-de Rham Cohomology at $p = 2$}
+
+\author{Benjamin Banker Kallman}
+% \address{}
+\email{0x888.art@gmail.com}
+
+\date{December 20, 2026}
+
+\subjclass[2020]{Primary 14F30; Secondary 13A35, 55P43, 14F40}
+\keywords{$q$-de Rham cohomology, $q$-Hodge complexes, prismatic cohomology, framing dependence, $p=2$}
+
+\emergencystretch=3em
+\begin{document}
+\begin{abstract}
+Let $t=q-1$. We study the dependence on the choice of framing (\'etale coordinates) of integral $q$-de Rham and $q$-Hodge complexes at the prime $p=2$, in the setting of Wagner's comparison between $q$-de Rham cohomology and topological Hochschild homology over $\ku$. Working throughout with $(2,t)$-completed $q$-divided power envelopes in the sense of Bhatt--Scholze, and never inverting $2$, we prove:
+the canonical $q$-crystalline comparison for the translation on $\A^1$ and the shear on $\A^2$ equals the integral $q$-Pochhammer map $\Phiall$ in the $(2,t)$-complete derived category;
+the integral filtered $0$-cell on coordinate $\A^n$ is unique up to filtered homotopy, for every $n\ge 1$ and every prime $p$;
+an explicit all-orders rational filtered homotopy $H$ between the rationalized comparison and $\Phiall$ on $\A^1$ and $\A^2$, with uniform $p$-adic denominator bounds that make $H$ extend continuously to $\widehat S_p[1/p][[t]]$;
+an explicit chain-level ambiguity of such filtered rational homotopies on $\A^2$;
+exact \'etale $\delta$-lifts and an explicit $2$-integral comparison modulo $t^2$ on a curved Artin--Schreier chart; and
+explicit filtered \v{C}ech framing obstructions $t\,\dd x$, $t\,\dd(xy)$ and $t\,\dd(x(1+y)z)$.
+We also audit the proofs of Wagner's Theorem~6.10, Lemma~6.13 and Remark~6.14 at $p=2$. The printed statement of Lemma~6.13 is a module isomorphism; we supply the missing multiplicativity by a static-subring argument (Proposition~\ref{prop:static}) and deduce that Remark~6.14 identifies Wagner's filtered $\E_\infty$-structure with the totalization of the cosimplicial filtered $q$-divided power envelopes at $p=2$ (Corollary~\ref{cor:tot}). Consequently, at $p=2$ the unfiltered $\E_\infty$-structure is framing-independent, the underlying filtered modules are framing-independent in the cases treated, while the filtered multiplicative ($\E_2$) structure is framing-dependent already in dimension one. All finite symbolic checks are reproduced by five standalone pure-Python verifiers.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Context}
+Bhatt and Scholze \cite{BS} introduced $q$-de Rham cohomology through $q$-divided power envelopes of prisms, and showed that for a ring with a framing (an \'etale map from a polynomial ring) it computes prismatic cohomology. Wagner \cite{Wku} relates $q$-de Rham cohomology to $\TC^-$ of $\ku$-algebras, and \cite{Wqh} organizes the resulting data into \emph{$q$-Hodge complexes}, whose uniqueness is expressed through a list of compatibilities between rational, $p$-adic and integral data (Definition~3.2 of \cite{Wqh}). A framing enters the construction, and it is natural to ask at which level the resulting object is independent of it.
+
+At odd primes the multiplicative structure is controlled by statements that use $2\in R^\times$ or inputs stated for $p>2$. The prime $p=2$ is therefore the place where framing dependence of the multiplicative structure can first appear, and where the proofs in the literature need to be read most carefully.
+
+Throughout, $t=q-1$ and $\qint{n}=(q^n-1)/(q-1)$. For a framed smooth algebra the $q$-Hodge filtration on the $q$-de Rham complex is
+\begin{equation}\label{eq:qhodge}
+  F^k\Omega^i[[t]] \;=\; t^{\max(k-i,\,0)}\,\Omega^i[[t]] .
+\end{equation}
+A chain homotopy $H$ of degree $-1$ is filtered if and only if $t\mid H^i$ for all $i\ge 1$.
+
+\subsection{Main results}
+We state the results informally here; precise statements and hypotheses are given in the sections indicated.
+
+\begin{itemize}[leftmargin=2.2em]
+\item[\textbf{(A)}] \textbf{Integral shear and translation comparisons at $p=2$} (Theorem~\ref{thm:A}). For the frames $(x)$ versus $(x+1)$ on $\A^1_{\Z_2}$ and $(x,y)$ versus $(x+y,y)$ on $\A^2_{\Z_2}$, the canonical comparison $c_{12}=\iota_2^{-1}\circ\iota_1$ built from the doubly framed $(2,t)$-completed $q$-divided power envelope $D_{12}$ equals the completion $\widehat\Phiall$ of the integral $q$-Pochhammer isomorphism, in $\cD_{\comp}(\Z_2[[t]])$. The proof uses only the $(2,t)$-complete flatness supplied by \cite[Lemma~16.10]{BS}, derived Nakayama, and explicit B\'ezout witnesses; it never asserts that $D_{12}$ is flat over $\Z_2[[t]]$ in the ordinary sense. A sign-flipped negative control $\Psi$ shows that integrality is a genuine constraint, and $D_{12}$ carries no multiplicative $q$-Hodge filtration at filtration level $k=2$.
+
+\item[\textbf{(B)}] \textbf{Integral filtered $0$-cell uniqueness on $\A^n$} (Theorem~\ref{thm:B}). For $R=\Z_p[[t]]$, every prime $p$ and every $n\ge 1$, the coordinate $q$-de Rham complex $C$ of $\A^n$ satisfies $\Hom_{\cD(R)}(C,C)[t]=0$ and $\Hom_{\cD_{\comp}(R)}(\widehat C,\widehat C)[t]=0$. Hence two filtered chain maps that agree modulo $t$ and represent the same morphism in the derived category are filtered-homotopic, and rational compatibility in the sense of (c) and $(c_p)$ of \cite[Definition~3.2]{Wqh} is automatic on $\A^n$.
+
+\item[\textbf{(C)}] \textbf{All-orders rational shear homotopy and the (c)/$(c_p)$ overlap} (Theorem~\ref{thm:C}). There is an explicit $H$ with $\Thetarat-\Phiall=\ddq{2}H+H\ddq{1}$ in all degrees and $t\mid H$. Writing $H^i=\sum_{m\ge 1}t^mH^i_m$, one has $\vp(H^1_m)\ge -m$, attained, and $\vp(H^2_m)\ge -m-2\lfloor\log_p m\rfloor-1$, uniformly in the monomial degrees. Consequently the same $H$ extends to $\widehat S_p[1/p][[t]]$ and realizes the overlap of the (c) and $(c_p)$ homotopies on $\A^1$ and $\A^2$.
+
+\item[\textbf{(D)}] \textbf{Chain-level $1$-cell ambiguity on $\A^2$} (Theorem~\ref{thm:D}). The filtered rational homotopy of (C) is not unique up to filtered $2$-homotopy: for $L_1\in\Hom_\Q(\Omega^2,\Omega^0)$ the cochain $H'=H+t(\ddq{2}L_1-L_1\ddq{1})$ is again a filtered homotopy, and for $L_1(\dd x\wedge\dd y)=x$ one has $(H'-H)/t|_{q=1}=u-v$ on $y\,\dd x$ and $\dd u-\dd v$ on $\dd x\wedge\dd y$.
+
+\item[\textbf{(E)}] \textbf{Curved chart} (Theorem~\ref{thm:E}). On $S=(\Z_2[x,y,z]/(z^2+z-xy))[w_1^{-1},w_2^{-1}]$ we compute the exact \'etale $\delta$-lifts, show that the naive Pochhammer $(u-z)(u-qz)$ extends to no integral chain map modulo $t^2$, and exhibit an explicit $2$-integral filtered chain isomorphism modulo $t^2$.
+
+\item[\textbf{(F)}] \textbf{Framing obstructions and Wagner's Remark~6.14 at $p=2$} (Theorems~\ref{thm:F1} and \ref{thm:F2}, Proposition~\ref{prop:static}, Corollary~\ref{cor:tot}). The filtered \v{C}ech framing differences are $t\,\dd x$ on $\A^1$, $t\,\dd(xy)$ on $\A^2$ and $t\,\dd(x(1+y)z)$ on the curved chart, all nonzero in $H^1(F^2/(2,t^2))$. Theorem~6.10 of \cite{Wku} holds at $p=2$ over a $2$-torsion-free base. Lemma~6.13 of \cite{Wku} is a ring isomorphism at $p=2$ by the static-subring argument, and hence Remark~6.14 identifies the filtered $\E_\infty$-structure with $\lim_\Delta\fil^\star_{\qHdg}q\widehat D^\bullet$ at $p=2$.
+\end{itemize}
+
+\subsection{The three-level hierarchy}\label{subsec:hierarchy}
+Combining (A), (B) and (F), the dependence on the framing at $p=2$ separates into three levels.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Level & Framing dependence at $p=2$ & Source \\
+\midrule
+Unfiltered $\E_\infty$-structure & none, all orders, all smooth $S$ & Theorem~\ref{thm:F2}\,(1) \\
+Filtered modules & none (coordinate $\A^n$: uniqueness of the $0$-cell) & Theorems~\ref{thm:A}, \ref{thm:B} \\
+Filtered $\E_2$-structure & yes, already in dimension $1$ & Theorem~\ref{thm:F2}\,(2) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The middle row is a statement about modules in derived categories of $\Z_p[[t]]$-modules; see Section~\ref{subsec:open}.
+
+\subsection{Retractions and corrections incorporated}\label{subsec:retractions}
+For transparency we record the corrections from the audit process that are built into this paper.
+\begin{enumerate}[leftmargin=2em]
+\item An earlier claim that the integral filtered $0$-cell is non-unique on $\A^2$ is \textbf{retracted}. It used the group $H^{-1}(\RHom_{\Z_2}(\Omega,\Omega))$, which is the wrong obstruction; the exact obstruction is $\Hom_{\cD}(C_1,C_2)[t]$ (Lemma~\ref{lem:obstruction}), and this group vanishes (Theorem~\ref{thm:B}).
+\item An earlier inference that $D_{12}$ is flat over $\Z_2[[t]]$ in the ordinary sense, drawn from $(2,t)$-complete flatness, is \textbf{retracted}. Section~\ref{sec:shear} uses only complete flatness.
+\item An argument for the curved chart that reduced $D_{12}$ to $\widehat S$ through a \lq\lq$q\mapsto -1$ augmentation\rq\rq{} is \textbf{retracted}, since no such ring map exists. It is replaced by a chain-map argument (Proposition~\ref{prop:naive}).
+\item In an earlier proof of the bound for $H^2_m$, a step compressed two logarithmic losses into one. We prove the conservative bound with both losses counted (Proposition~\ref{prop:H2bound}); see Remark~\ref{rem:sharper}.
+\end{enumerate}
+
+\subsection{Scope and open problems}\label{subsec:open}
+The following are \emph{not} proved in this paper and remain open.
+\begin{enumerate}[leftmargin=2em]
+\item Full uniqueness in the $q$-Hodge category $\AniAlg^{q\text{-Hdg}}$ of \cite{Wqh}. Theorem~\ref{thm:B} is a statement about modules in derived categories of $\Z_p[[t]]$-modules, not about contractibility of mapping spaces in $\AniAlg^{q\text{-Hdg}}$.
+\item The compatibilities (a)/$(c_p)$ and (b)/$(c_p)$, and the final $3$-cell, in \cite[Definition~3.2]{Wqh}.
+\item The (c)/$(c_p)$ overlap on $\A^n$ for $n\ge 3$.
+\item $\End_{\cD}[t]$ for a general smooth algebra, including the curved chart.
+\item Whether the chain-level ambiguity of Theorem~\ref{thm:D} descends to path components in $\AniAlg^{q\text{-Hdg}}$.
+\item Canonicality of the explicit curved comparison modulo $t^2$ of Theorem~\ref{thm:E} (the $\Ext^1$ \lq\lq phantom\rq\rq{} components are not controlled), an explicit curved comparison modulo $t^3$ beyond finite checks, and an explicit all-orders curved comparison.
+\item Whether Devalapurkar's equivalence $\THH(\Z_2[\zeta_2]/\Sph_2[[q-1]])_2^\wedge\simeq\tau_{\ge 0}(\ku^{tC_2})$ holds at $p=2$, and global Habiro descent.
+\end{enumerate}
+
+\subsection{Computational verification}
+Section~\ref{sec:comp} lists five standalone verifiers written in pure Python~3 (standard library only). They certify finite instances with exact arithmetic; every general statement rests on the proofs written out below.
+
+\subsection*{Provenance}
+Several corrections listed in Section~\ref{subsec:retractions}, and the identification of the exact obstruction in Lemma~\ref{lem:obstruction}, arose during independent audits of earlier drafts.
+
+\section{Integral shear and translation comparisons at \texorpdfstring{$p=2$}{p=2}}\label{sec:shear}
+
+\subsection{Setup}\label{subsec:shearsetup}
+Let $A=\Z_2[[t]]$, $[2]_q=1+q=2+t$. We consider
+\begin{itemize}[leftmargin=2em]
+\item $\A^1$: $S=\Z_2[x]$, frames $\sq_1=(x)$ and $\sq_2=(u)=(x+1)$;
+\item $\A^2$: $S=\Z_2[x,y]$, frames $\sq_1=(x,y)$ and $\sq_2=(u,v)=(x+y,y)$.
+\end{itemize}
+Both frames carry the toric $\delta$-structure ($\delta=0$ on the coordinates). Put $P_a(u,v):=\prod_{r=0}^{a-1}(u-q^rv)$, $P_0=1$, and $T_vf(u,v):=f(u,qv)$. The integral $q$-Pochhammer map $\Phiall$ is defined on monomials by
+\begin{equation}\label{eq:phiall}
+\begin{aligned}
+\Phiall^0(x^ay^b) &= P_a(u,v)\,v^b,\\
+\Phiall^1(g\,\dd x+h\,\dd y) &= \Phiall^0(g)\,\dd u+\bigl(\Phiall^0(h)-T_v\Phiall^0(g)\bigr)\,\dd v,\\
+\Phiall^2(w\,\dd x\wedge\dd y) &= \Phiall^0(w)\,\dd u\wedge\dd v .
+\end{aligned}
+\end{equation}
+The $\A^1$ formulas are obtained by setting $v=y=1$ and $P_a(u)=\prod_{r=0}^{a-1}(u-q^r)$.
+
+Let $P_{12}=\Z_2[[t]][x,y,u,v]_{(2,t)}^\wedge$ and $J=(\xi,\eta,t)$ with $\xi=u-x-y$, $\eta=v-y$, and let
+\begin{equation}\label{eq:D12}
+  D_{12} \;:=\; P_{12}\Bigl\{\frac{\varphi(\xi)}{\qint{2}},\ \frac{\varphi(\eta)}{\qint{2}}\Bigr\}_{(2,t)}^\wedge
+\end{equation}
+be the doubly framed $(2,t)$-completed $q$-divided power envelope. For $\A^1$ one takes $P_{12}=\Z_2[[t]][x,u]_{(2,t)}^\wedge$ and $J=(\xi)=(u-x-1)$.
+
+\begin{lemma}[Bhatt--Scholze {\cite[Lemma~16.10]{BS}}]\label{lem:bs1610}
+$D_{12}$ is discrete, derived $(2,t)$-complete, and $(2,t)$-completely flat over $R=\Z_2[[t]]$, in the sense that $D_{12}\otimes^{\cL}_R\F_2$ is concentrated in degree $0$. Moreover $D_{12}/(t)\cong D_{P_{12}/(t)}(\bar J)_2^\wedge$.
+\end{lemma}
+
+\begin{lemma}[Bhatt--Scholze {\cite[Theorem~16.22]{BS}}]\label{lem:bs1622}
+The maps $\iota_i\colon \widehat{q\Omega}^{*,\sq_i}_{R/A}\to q\Omega^{*,\sq_{12}}_{D_{12}/A}$ are quasi-isomorphisms in $\cD_{\comp}(\Z_2[[t]])$.
+\end{lemma}
+
+Section~16 of \cite{BS} contains no restriction $p\ne 2$ and never inverts $2$; at $p=2$ one has $(2,\qint{2})=(2,2+t)=(2,t)$. We write $c_{12}=\iota_2^{-1}\circ\iota_1$ for the canonical comparison in $\cD_{\comp}(\Z_2[[t]])$.
+
+\begin{remark}\label{rem:noflat}
+We do \emph{not} use that $D_{12}$ is flat over $\Z_2[[t]]$ in the ordinary sense. $D_{12}$ is non-Noetherian, and complete flatness does not in general imply ordinary flatness. Only the properties in Lemma~\ref{lem:bs1610} are used.
+\end{remark}
+
+\subsection{Integrality in \texorpdfstring{$D_{12}$}{D12}}\label{subsec:integrality}
+
+\begin{lemma}\label{lem:nzd}
+For $k\ge 1$, $\Phi_{2^k}(q)=1+q^{2^{k-1}}$ is a nonzerodivisor on $D_{12}$, and $D_{12}/\Phi_{2^k}(q)D_{12}$ is $2$-torsion-free.
+\end{lemma}
+
+\begin{proof}
+(1) $\Phi_{2^k}(q)=1+(1+t)^{2^{k-1}}\equiv t^{2^{k-1}}\pmod 2$, so $R/(2,\Phi_{2^k}(q))\cong\F_2[t]/(t^{2^{k-1}})$ has finite length with Jordan--H\"older factors $\F_2=R/(2,t)$.
+
+(2) By complete flatness $D_{12}\otimes^{\cL}_R\F_2$ is in degree $0$; by induction along a composition series, $D_{12}\otimes^{\cL}_R R/(2,\Phi_{2^k}(q))$ is in degree $0$.
+
+(3) Let $K:=\operatorname{cofib}\bigl(D_{12}\xrightarrow{\cdot\,\Phi_{2^k}}D_{12}\bigr)\simeq D_{12}\otimes^{\cL}_RR/(\Phi_{2^k})$, so $H_0(K)=D_{12}/\Phi_{2^k}D_{12}$ and $H_1(K)=D_{12}[\Phi_{2^k}]$.
+
+(4) $D_{12}$ is derived $2$-complete, hence so is $K$, and each $H_i(K)$ is derived $2$-complete \cite[Tag 091N]{Stacks} (cf.\ \cite[Proposition~3.4.4]{BS}).
+
+(5) $R/(\Phi_{2^k})\cong\Z_2[\zeta_{2^k}]$ is $2$-torsion-free, so $K\otimes^{\cL}_\Z\F_2\simeq D_{12}\otimes^{\cL}_RR/(2,\Phi_{2^k})$ is in degree $0$. The long exact sequence of $K\xrightarrow{\cdot 2}K$ shows that $\cdot 2$ is an isomorphism on $H_1(K)$ and that $H_0(K)$ is $2$-torsion-free. Derived Nakayama \cite[Tag 091V]{Stacks} (cf.\ \cite[Lemma~3.4.3]{BS}) gives $H_1(K)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:intersection}
+Let $F_\alpha(q):=\prod_{k=1}^{\alpha}\Phi_{2^k}(q)=\qint{2^\alpha}$. For $k\ge 2$, $(F_{k-1}(q),\Phi_{2^k}(q))$ is a regular sequence on $D_{12}$, and $\bigcap_{k=1}^{\alpha}\Phi_{2^k}(q)D_{12}=\qint{2^\alpha}D_{12}$.
+\end{lemma}
+
+\begin{proof}
+\emph{B\'ezout witness.} For $1\le j<k$, $\Phi_{2^j}(q)=q^{2^{j-1}}+1$ divides $q^{2^{k-1}}-1$ in $\Z[q]$, and
+\[
+  \Phi_{2^k}(q)-\Bigl(\frac{q^{2^{k-1}}-1}{\Phi_{2^j}(q)}\Bigr)\Phi_{2^j}(q)
+  = \bigl(1+q^{2^{k-1}}\bigr)-\bigl(q^{2^{k-1}}-1\bigr)=2 .
+\]
+Multiplying over $j=1,\dots,k-1$ gives $2^{k-1}\in(F_{k-1}(q),\Phi_{2^k}(q))$. Hence $R/(F_{k-1},\Phi_{2^k})$ is killed by $(2^{k-1},t^N)$ with $N=(k-1)2^{k-1}$, so it has finite length with factors $\F_2$.
+
+$(F_{k-1},\Phi_{2^k})$ is a regular sequence in $R$, so its Koszul complex resolves $R/(F_{k-1},\Phi_{2^k})$. By finite-length d\'evissage and complete flatness, $\Kos(D_{12};F_{k-1},\Phi_{2^k})$ is concentrated in degree $0$. Since $F_{k-1}$ is a nonzerodivisor on $D_{12}$ (Lemma~\ref{lem:nzd}), $H_1$ of this Koszul complex is $\ker\bigl(\Phi_{2^k}\colon D_{12}/F_{k-1}D_{12}\to D_{12}/F_{k-1}D_{12}\bigr)=0$. Thus $F_{k-1}D_{12}\cap\Phi_{2^k}D_{12}=F_kD_{12}$, and induction on $\alpha$ finishes the proof.
+\end{proof}
+
+\begin{theorem}\label{thm:AB}
+For all $a,b\ge 1$, the elements
+\[
+  A_a=\frac{P_a(u,v)-x^a}{\qint{a}},\qquad B_b=\frac{v^b-y^b}{\qint{b}}
+\]
+exist uniquely in $D_{12}$ and lie in $\fil^1D_{12}=\ker(D_{12}\to S)$; likewise for $A_a^{\A^1}$.
+\end{theorem}
+
+\begin{proof}
+Write $a=2^\alpha m$ with $m$ odd. Then $\qint{a}=[m]_{q^{2^\alpha}}\,\qint{2^\alpha}$, and $[m]_{q^{2^\alpha}}\in R^\times$ since it is $\equiv m\equiv 1\pmod{(2,t)}$. By Lemma~\ref{lem:nzd}, $\qint{a}$ and $\qint{b}$ are nonzerodivisors on $D_{12}$, which gives uniqueness.
+
+\emph{$A_a$.} For $1\le k\le\alpha$ write $a=2^kc$. In $\Z[u,v,q]$ one has $P_a(u,v)\equiv(u^{2^k}-v^{2^k})^c\pmod{\Phi_{2^k}(q)}$. In $D_{12}$, $\varphi(\xi)=u^2-x^2-y^2\in\Phi_2(q)D_{12}$ and $\varphi(\eta)=v^2-y^2\in\Phi_2(q)D_{12}$. Applying $\varphi^{k-1}$ gives $u^{2^k}-x^{2^k}-y^{2^k},\ v^{2^k}-y^{2^k}\in\Phi_{2^k}D_{12}$, so $u^{2^k}-v^{2^k}\equiv x^{2^k}$ and $P_a-x^a\in\Phi_{2^k}D_{12}$ for each $k\le\alpha$. By Lemma~\ref{lem:intersection}, $P_a-x^a\in\qint{2^\alpha}D_{12}=\qint{a}D_{12}$.
+
+\emph{$B_b$.} For $b=2^kd$, $\varphi^k(\eta)=v^{2^k}-y^{2^k}\in\Phi_{2^k}D_{12}$; raising to the $d$-th power, $v^b-y^b\in\Phi_{2^k}D_{12}$ for $k\le\beta$. Lemma~\ref{lem:intersection} gives $v^b-y^b\in\qint{b}D_{12}$. (The Heine $q$-binomial identity together with \cite[Lemma~6.11]{Wku} gives an independent proof.)
+
+\emph{Augmentation.} Modulo $t$, $D_{12}/(t)$ is the $2$-completed divided power envelope, and $A_a,B_b\bmod t$ lie in $\bar J^{[1]}\subseteq\ker(D_{12}/(t)\to S)$. Hence $A_a,B_b\in\fil^1D_{12}$.
+
+The argument takes place inside the actual $D_{12}$; it does not assume that a computational subring generated by finitely many elements $\varphi(-)/\qint{2}$ equals $D_{12}$.
+\end{proof}
+
+For $a=2$, with $z_\xi=\varphi(\xi)/\qint{2}$, $z_\eta=\varphi(\eta)/\qint{2}$, $h_2=z_\xi-\delta(\xi)$ and $h_\eta=z_\eta-\delta(\eta)$, one has explicitly
+\begin{equation}\label{eq:a2formulas}
+  A_2=x(\xi-\eta)-\xi\eta+h_2+h_\eta+tz_\eta=z_\xi+qz_\eta+y^2-uv,\qquad
+  B_2=z_\eta,\qquad
+  A_2^{\A^1}=z_\xi^{\A^1}+1-u=x\xi+h_2^{\A^1}.
+\end{equation}
+
+\subsection{The integral homotopy and the comparison}\label{subsec:inthomotopy}
+
+\begin{theorem}\label{thm:A}
+Define, on the monomial basis of the $\A^2$ complex,
+\begin{align*}
+K^1(x^{a-1}y^b\,\dd x)&:=A_av^b=\frac{P_a(u,v)-x^a}{\qint{a}}\,v^b,\\
+K^1(x^ay^{b-1}\,\dd y)&:=x^aB_b=x^a\frac{v^b-y^b}{\qint{b}},\\
+K^2(x^{a-1}y^{b-1}\,\dd x\wedge\dd y)&:=-x^{a-1}B_b\,\dd x+A_av^{b-1}\,\dd v,
+\end{align*}
+with the same formulas when $b=0$ or $a=0$. Then $K^1,K^2$ take values in $q\Omega^*_{D_{12}}$, and $d_qK+Kd_q=\iota_2\circ\Phiall-\iota_1$. Consequently, in $\cD_{\comp}(\Z_2[[t]])$, and modulo $(2^k,t^m)$ for all $k,m\ge 1$,
+\[
+  c_{12}=\iota_2^{-1}\circ\iota_1=\widehat\Phiall,\qquad \varepsilon:=c_{12}-\widehat\Phiall=0,
+\]
+integrally at $p=2$, without inverting $2$, for both frame pairs.
+\end{theorem}
+
+\begin{proof}
+Integrality of $K$ is Theorem~\ref{thm:AB}. We check the homotopy identity degree by degree.
+
+\emph{Degree $0$, $f=x^ay^b$.} $K^1(d_q f)=\qint{a}A_av^b+\qint{b}x^aB_b=(P_a-x^a)v^b+x^a(v^b-y^b)=P_av^b-x^ay^b$.
+
+\emph{Degree $1$, $\omega=x^{a-1}y^b\,\dd x$.}
+\[
+d_q(K^1\omega)=-x^{a-1}v^b\,\dd x+P_{a-1}v^b\,\dd u+\bigl(-T_vP_{a-1}\cdot v^b+\qint{b}(T_vA_a)v^{b-1}\bigr)\dd v,
+\]
+and $K^2(d_q\omega)=x^{a-1}(v^b-y^b)\,\dd x-\qint{b}A_av^{b-1}\,\dd v$. The $\dd x$-coefficient of the sum is $-x^{a-1}y^b$ and the $\dd u$-coefficient is $P_{a-1}v^b$. For the $\dd v$-coefficient, $T_vP_a-P_a=-(q-1)\qint{a}\,v\,T_vP_{a-1}$, so $T_vA_a-A_a=-(q-1)v\,T_vP_{a-1}$, and the $\dd v$-coefficient is $-(1+(q-1)\qint{b})T_vP_{a-1}v^b=-T_v(P_{a-1}v^b)$. This is $(\iota_2\Phiall^1-\iota_1^1)(\omega)$.
+
+\emph{Degree $1$, $\omega=x^ay^{b-1}\,\dd y$.} $d_q(K^1\omega)=\qint{a}x^{a-1}B_b\,\dd x-x^ay^{b-1}\,\dd y+x^av^{b-1}\,\dd v$ and $K^2(d_q\omega)=-\qint{a}x^{a-1}B_b\,\dd x+(P_a-x^a)v^{b-1}\,\dd v$; the sum is $P_av^{b-1}\,\dd v-x^ay^{b-1}\,\dd y$.
+
+\emph{Degree $2$, $\alpha=x^{a-1}y^{b-1}\,\dd x\wedge\dd y$.} $d_q(-x^{a-1}B_b\,\dd x)=-x^{a-1}y^{b-1}\,\dd x\wedge\dd y+x^{a-1}v^{b-1}\,\dd x\wedge\dd v$ and $d_q(A_av^{b-1}\,\dd v)=P_{a-1}v^{b-1}\,\dd u\wedge\dd v-x^{a-1}v^{b-1}\,\dd x\wedge\dd v$; the cross terms cancel and leave $P_{a-1}v^{b-1}\,\dd u\wedge\dd v-x^{a-1}y^{b-1}\,\dd x\wedge\dd y$.
+
+\emph{Completion.} On the dense polynomial subcomplex, $\Phiall$ and $K$ are $\Z_2[[t]]$-linear maps into $(2,t)$-complete modules (each $\Omega^i$ is finite free). Such maps extend uniquely and continuously to the $(2,t)$-adic completion, so the identity holds on $\widehat{q\Omega}^{*,\sq_1}_{R/A}$.
+
+\emph{Conclusion.} Since $\iota_1,\iota_2$ are quasi-isomorphisms (Lemma~\ref{lem:bs1622}), the homotopy gives $\iota_2\circ\widehat\Phiall\simeq\iota_1$, hence $c_{12}=\widehat\Phiall$. The $\A^1$ case follows by specializing $v=y=1$, with $K^1(x^{a-1}\,\dd x)=A_a^{\A^1}$. No inversion of $2$ occurs. For the uncompleted polynomial complex the canonical comparison $c_{12}$ is itself defined only after $(2,t)$-completion.
+\end{proof}
+
+\subsection{Negative control \texorpdfstring{$\Psi$}{Psi}}\label{subsec:psi}
+
+\begin{proposition}\label{prop:psi}
+Define $\Psi\colon q\Omega^*_{\sq_2}\to q\Omega^*_{\sq_1}$ using the sign-flipped Pochhammer $Q_a(x,y):=\prod_{r=0}^{a-1}(x+q^ry)$:
+\[
+\begin{aligned}
+\Psi^0(u^av^b)&=Q_a(x,y)y^b,\\
+\Psi^1(g\,\dd u+h\,\dd v)&=\Psi^0(g)\,\dd x+\bigl(\Psi^0(h)+T_y\Psi^0(g)\bigr)\dd y,\\
+\Psi^2(w\,\dd u\wedge\dd v)&=\Psi^0(w)\,\dd x\wedge\dd y .
+\end{aligned}
+\]
+Then:
+\begin{enumerate}[leftmargin=2em]
+\item $\Psi$ is a filtered chain isomorphism, $\Psi\equiv\id\pmod t$, and $\Psi$ is homotopic to $\Phiall^{-1}$ rationally (over $\Q_2[[t]]$).
+\item $E:=\Psi\circ\Phiall$ satisfies $E(x\,\dd x)-x\,\dd x=t\,y\,\dd y$ exactly.
+\item The class $[t\,y\,\dd y]$ is nonzero in $H^1$ of the $\sq_1$ complex over $\Z_2[[t]]$, but vanishes rationally.
+\item The homotopy for $\Psi$ fails to be integral in $D_{12}$ at $a=2$.
+\end{enumerate}
+Hence integral canonicity is non-vacuous: integrality singles out $\Phiall$ among rationally equivalent maps.
+\end{proposition}
+
+\begin{proof}
+(1) and (2) are direct computations from the definitions. For (3): the $y\,\dd y$-coefficient of $d_q(f)$ is $\qint{2}c_{0,2}$, so the $y\,\dd y$-summand of $H^1$ is $\Z_2[[t]]/(\qint{2})=\Z_2[[t]]/(t+2)\cong\Z_2$. Since $t=\qint{2}-2$, $t\,y\,\dd y=d_q(y^2)-2\,y\,\dd y$, so $[t\,y\,\dd y]=-2[y\,\dd y]\ne 0$ in $\Z_2$. Rationally $\qint{2}$ is a unit and the class vanishes. For (4): $Q_2(x,y)-u^2=-\varphi(\xi)+\qint{2}\,xy+ty^2$, so
+\[
+  \frac{Q_2-u^2}{\qint{2}}=-z_\xi+xy+\frac{t}{\qint{2}}y^2\notin D_{12},
+\]
+because $ty^2\equiv -2y^2\not\equiv 0$ in the $2$-torsion-free module $D_{12}/(\qint{2})$ (Lemma~\ref{lem:nzd}).
+\end{proof}
+
+\subsection{No multiplicative \texorpdfstring{$q$}{q}-Hodge filtration on \texorpdfstring{$D_{12}$}{D12}}\label{subsec:nomult}
+
+\begin{proposition}\label{prop:nomult}
+$D_{12}$ admits no multiplicative filtration by ideals with $t,\xi\in\fil^1$ and $\fil^k/(t)=J^{[k]}$, at filtration level $k=2$, even when arbitrary lifts are allowed.
+\end{proposition}
+
+\begin{proof}
+With $h_2^{\A^1}:=\frac{\varphi(\xi)}{\qint{2}}-(x+1)\xi-x$ and $h_2^{\A^2}:=\frac{\varphi(\xi)}{\qint{2}}-(x+y)\xi-xy$,
+\begin{equation}\label{eq:nomult}
+  \xi^2=(2+t)h_2^{\A^1}+t(x+1)\xi+tx\quad(\A^1),\qquad
+  \xi^2=(2+t)h_2^{\A^2}+t(x+y)\xi+txy\quad(\A^2).
+\end{equation}
+Suppose such a filtration existed. Then $\xi^2\in\fil^2$ and $h_2\equiv\xi^{[2]}\pmod t$. A general lift of $h_2\in\fil^2D_{12}/t$ has the form $h_2+tw\in\fil^2D_{12}$. Substituting $h_2=(h_2+tw)-tw$ into \eqref{eq:nomult} on $\A^2$ gives
+\[
+  txy=\xi^2-(2+t)(h_2+tw)-t(x+y)\xi+(2+t)\,tw .
+\]
+The first three terms on the right lie in $\fil^2$, since $t,\xi\in\fil^1$. The correction $(2+t)tw=t\cdot(2+t)w$ is a multiple of $t$ which, after reduction modulo $(2,t^2)$, is absorbed in the same way as the term $2h_2$, and contributes no new component in $t(S/2)$. Reducing modulo $(2,t^2)$ and using $\gr^1\bigl(D_{12}/(2,t^2)\bigr)\cong t(S/2)\oplus\bigl(J^{[1]}/J^{[2]}\bigr)/2$ forces $2\mid xy$ in $S$, a contradiction. The same holds on $\A^1$ with $tx$.
+\end{proof}
+
+\begin{remark}[Citation note on the $q$-derivative formula]\label{rem:citation}
+A displayed formula for $q\partial_i$ that counts a factor twice appears in Samuel Meyer and Ferdinand Wagner \cite{MW} (\texttt{arXiv:2410.23115v3}) and in Wagner's 2024 note \cite{Wglobal}, whereas \cite{Wqh} (v2, \texttt{arXiv:2510.04782}) has the corrected sum. All computations in this paper use the corrected operators of Section~\ref{subsec:rathsetup}.
+\end{remark}
+
+\begin{remark}[Scope]\label{rem:shearscope}
+Theorem~\ref{thm:A} concerns the frames $(x)$ versus $(x+1)$ on $\A^1$ and $(x,y)$ versus $(x+y,y)$ on $\A^2$; it does not address torus frames or global gluing. The curved chart is treated in Section~\ref{sec:curved}, and filtered multiplicative questions in Section~\ref{sec:cech}.
+\end{remark}
+
+\section{Integral filtered \texorpdfstring{$0$}{0}-cell uniqueness on \texorpdfstring{$\A^n$}{A\^{}n} and automatic rational compatibility}\label{sec:zero}
+
+\subsection{Statement}\label{subsec:zerostatement}
+Let $R=\Z_p[[t]]$ for any prime $p$, including $p=2$, and $S=\Z_p[x_1,\dots,x_n]$, $n\ge 1$. Let $C=q\Omega^*_{\A^n/R,(x_1,\dots,x_n)}$ be the coordinate $q$-de Rham complex and $\widehat C$ its $(p,t)$-completion, with the $q$-Hodge filtration \eqref{eq:qhodge}.
+
+\begin{theorem}\label{thm:B}
+Let $C_1,C_2$ be complexes quasi-isomorphic to $C$ in $\cD(R)$, and $\widehat C_1,\widehat C_2$ complexes quasi-isomorphic to $\widehat C$ in $\cD_{\comp}(R)$. Then
+\[
+  \Hom_{\cD(R)}(C_1,C_2)[t]=0\qquad\text{and}\qquad \Hom_{\cD_{\comp}(R)}(\widehat C_1,\widehat C_2)[t]=0 .
+\]
+Consequently any two filtered chain maps $f,g\colon C_1\to C_2$ with $f\equiv g\pmod t$ that represent the same morphism in $\cD(R)$ (resp.\ $\cD_{\comp}(R)$) are filtered-homotopic. In particular the integral filtered $0$-cell lifting the canonical comparison $c_{12}$ on $\A^n$ is unique up to filtered homotopy.
+\end{theorem}
+
+\subsection{The exact obstruction}\label{subsec:obstruction}
+
+\begin{lemma}\label{lem:obstruction}
+Let $R$ be commutative with a nonzerodivisor $t$ (here $R=\Z_p[[t]]$, $\Q[[t]]$ or $\Q_p[[t]]$), and let $C_1,C_2$ be bounded complexes of $t$-torsion-free $R$-modules with $C_r/tC_r\cong\Omega^*_S$. Let $f,g\colon C_1\to C_2$ be filtered chain maps with $f\equiv g\pmod t$ and $[f]=[g]$ in $\Hom_{\cD(R)}(C_1,C_2)$, i.e.\ $f-g=D(H_{\mathrm{unfilt}})$. Write $f-g=t\Delta$ for the unique $0$-cocycle $\Delta$. Then:
+\begin{enumerate}[leftmargin=2em]
+\item $[\Delta]\in\Hom_{\cD(R)}(C_1,C_2)[t]:=\ker(\cdot\, t)$.
+\item $f\simeq_{\fil}g$, i.e.\ there is $H_{\fil}\in t\,\Hom_R^{-1}$ with $f-g=D(H_{\fil})$, if and only if $[\Delta]=0$.
+\item The connecting map of $\RHom_R(C_1,C_2)\xrightarrow{\cdot t}\RHom_R(C_1,C_2)\xrightarrow{\bmod t}\RHom_{R/t}(\Omega^*_S,\Omega^*_S)$ identifies
+\[
+  \coker\Bigl(H^{-1}(\RHom_R(C_1,C_2))\xrightarrow{\bmod t}H^{-1}(\RHom_{R/t}(\Omega^*_S,\Omega^*_S))\Bigr)
+  \ \xrightarrow{\ \cong\ }\ \Hom_{\cD(R)}(C_1,C_2)[t],
+\]
+sending $[H_{\mathrm{unfilt}}\bmod t]$ to $[\Delta]$.
+\end{enumerate}
+The same holds verbatim in $\cD_{\comp}(R)$ for the completed complexes.
+\end{lemma}
+
+\begin{proof}
+Since $C_2$ is $t$-torsion-free and $f-g\equiv 0\pmod t$, $\Delta$ exists and is unique, and $tD(\Delta)=D(f-g)=0$ gives $D(\Delta)=0$. From $t\Delta=D(H_{\mathrm{unfilt}})$ we get $t[\Delta]=0$ in $H^0(\RHom_R(C_1,C_2))=\Hom_{\cD(R)}(C_1,C_2)$, which is (1). For (2): $f-g=D(t\widetilde H)=tD(\widetilde H)$ if and only if $\Delta=D(\widetilde H)$, again by $t$-torsion-freeness, if and only if $[\Delta]=0$. For (3), the long exact sequence gives
+\[
+H^{-1}(\RHom_R(C_1,C_2))\xrightarrow{\bmod t}H^{-1}(\RHom_{R/t}(\Omega^*_S,\Omega^*_S))\xrightarrow{\partial}\Hom_{\cD(R)}(C_1,C_2)\xrightarrow{\cdot t}\Hom_{\cD(R)}(C_1,C_2),
+\]
+so $\coker(\bmod\,t)\cong\im(\partial)=\ker(\cdot\,t)$; the connecting map lifts $H_{\mathrm{unfilt}}\bmod t$, applies $D$ and divides by $t$, producing $\Delta$.
+\end{proof}
+
+\begin{remark}\label{rem:retraction90c}
+A criterion asserting that $f\simeq_{\fil}g$ if and only if $[H_{\mathrm{unfilt}}\bmod t]=0$ in $H^{-1}(\RHom_{R/t}(\Omega^*_S,\Omega^*_S))$ is sufficient but not necessary, because $H_{\mathrm{unfilt}}$ may be changed by any unfiltered $(-1)$-cocycle. Only the image of $[H_{\mathrm{unfilt}}\bmod t]$ in the cokernel of reduction modulo $t$ obstructs. The order-$2$ class $[xy\,\dd x\wedge\dd y]\in H^{-1}(\RHom_{\Z_2}(\Omega,\Omega))$ is real, but by Lemma~\ref{lem:obstruction}(3) it is the reduction of an integral homotopy class lying in the kernel of the projection onto the cokernel, so it does not give a second lift. This is why the earlier non-uniqueness claim is retracted.
+\end{remark}
+
+\subsection{Vanishing on \texorpdfstring{$\A^n$}{A\^{}n}}\label{subsec:vanishing}
+Since $C_1\simeq C_2\simeq C$ (resp.\ completed), it suffices to prove $\Hom_{\cD(R)}(C,C)[t]=0$ and $\Hom_{\cD_{\comp}(R)}(\widehat C,\widehat C)[t]=0$.
+
+\subsubsection{Multigraded Koszul decomposition}
+On $\A^1$, $q\Omega^*_{\A^1/R}=R[0]\oplus\bigoplus_{a\ge 1}K(R;\qint{a})$, where $K(R;\qint{a})=(R\xrightarrow{\qint{a}}R)$ sits in degrees $0,1$. Taking $n$-fold tensor products over $R$,
+\[
+  C=\bigoplus_{\mathbf a\in\Z_{\ge 0}^n}K_{\mathbf a},
+\]
+where for $\mathbf a=(a_1,\dots,a_n)$, $I(\mathbf a)=\{i:a_i>0\}$ and $r(\mathbf a)=|I(\mathbf a)|$: $K_{\mathbf 0}=R[0]$, and for $r\ge 1$, $K_{\mathbf a}$ is the cohomological Koszul complex of length $r$ on $(\qint{a_i})_{i\in I(\mathbf a)}$.
+
+\subsubsection{Euclid in \texorpdfstring{$\Z[q]$}{Z[q]} and \texorpdfstring{$\GL_r(\Z[q])$}{GL\_r(Z[q])} reduction}
+\begin{lemma}\label{lem:euclid}
+For positive integers $m,n$, $(\qint{m},\qint{n})=(\qint{\gcd(m,n)})$ as ideals of $\Z[q]$. Moreover, for each $\mathbf a$ some $M\in\GL_r(\Z[q])$, $r=r(\mathbf a)$, sends $(\qint{a_i})_{i\in I(\mathbf a)}$ to $(\gamma_{\mathbf a},0,\dots,0)$ with $\gamma_{\mathbf a}:=\qint{\gcd(a_i:i\in I(\mathbf a))}$.
+\end{lemma}
+
+\begin{proof}
+For $x=sy+r$ with $0\le r<y$, the identity
+\[
+  \qint{x}=q^r\Bigl(\sum_{k=0}^{s-1}q^{ky}\Bigr)\qint{y}+\qint{r}
+\]
+holds in $\Z[q]$. Each Euclidean step acts on $(\qint{x},\qint{y})^T$ by the elementary matrix $\begin{pmatrix}0&1\\1&-c(q)\end{pmatrix}\in\GL_2(\Z[q])$, of determinant $-1$. Induction along the Euclidean algorithm gives the ideal statement and a matrix in $\GL_2(\Z[q])$ sending $(\qint{m},\qint{n})^T$ to $(\qint{\gcd(m,n)},0)^T$. Inducting on $r$ gives the general statement.
+\end{proof}
+
+Since $\bigwedge^\bullet M$ is an isomorphism of Koszul complexes over $\Z[q]$, hence over $R$,
+\begin{equation}\label{eq:koszulsplit}
+  K_{\mathbf a}\ \cong\ K(R;\gamma_{\mathbf a},\underbrace{0,\dots,0}_{r-1})\ \cong\ K(R;\gamma_{\mathbf a})\otimes_R\Lambda^\bullet_R(R^{r-1})\ \cong\ \bigoplus_{j=0}^{r-1}K(R;\gamma_{\mathbf a})[-j]^{\oplus\binom{r-1}{j}} .
+\end{equation}
+
+\subsubsection{Formality and \texorpdfstring{$\Ext$}{Ext}}
+For $g\ge 1$, $\qint{g}|_{t=0}=g\ne 0$ in $\Z_p=R/tR$, so $\qint{g}$ is a nonzerodivisor in the domain $R$ and $K(R;\qint{g})\simeq(R/\qint{g})[-1]$ in $\cD(R)$. Thus each $K_{\mathbf a}$ is formal, a finite direct sum of shifts of modules $M_{\mathbf a}\in\{R,\ R/\gamma_{\mathbf a}\}$, each of projective dimension $\le 1$ over the regular local ring $R$, so $\Ext^{\ge 2}_R=0$. For $m,n\ge 1$ and $g=\gcd(m,n)$:
+\begin{itemize}[leftmargin=2em]
+\item $\Hom_R(R,N)=N$ and $\Ext^1_R(R,N)=0$;
+\item $\Hom_R(R/\qint{m},R)=0$ and $\Ext^1_R(R/\qint{m},R)\cong R/\qint{m}$;
+\item applying $\Hom_R(-,R/\qint{n})$ to $0\to R\xrightarrow{\qint{m}}R\to R/\qint{m}\to 0$ gives
+\[
+0\to\Hom_R(R/\qint{m},R/\qint{n})\to R/\qint{n}\xrightarrow{\cdot\,\qint{m}}R/\qint{n}\to\Ext^1_R(R/\qint{m},R/\qint{n})\to 0 .
+\]
+\end{itemize}
+Since $(\qint{m},\qint{n})=(\qint{g})$, the cokernel is $R/\qint{g}$, so $\Ext^1_R(R/\qint{m},R/\qint{n})=R/\qint{g}$. In the UFD $R$, $\frac{\qint{m}}{\qint{g}}$ and $\frac{\qint{n}}{\qint{g}}$ are coprime (they generate the unit ideal in $\Z[q]$ by B\'ezout), so $\qint{m}\,x\in\qint{n}R$ if and only if $x\in\frac{\qint{n}}{\qint{g}}R$, and $\Hom_R(R/\qint{m},R/\qint{n})\cong R/\qint{g}$. Hence every $\Hom_{\cD(R)}(K_{\mathbf a},K_{\mathbf b})$ is a finite direct sum of modules of the form $R$ or $R/\qint{g}$.
+
+\subsubsection{\texorpdfstring{$t$}{t}-torsion-freeness of each cyclic summand}
+\begin{lemma}\label{lem:cyclotomic}
+For $g\ge 1$, $t$ is a nonzerodivisor on $R/\qint{g}$. Writing $g=p^ku$ with $p\nmid u$, $\Phi_d(1+t)$ is a unit in $R=\Z_p[[t]]$ for every $d$ that is not a power of $p$, and
+\[
+  R/\qint{g}\ \cong\ R/\qint{p^{v_p(g)}},
+\]
+a free $\Z_p$-module of rank $p^k-1$, hence $p$-torsion-free, $t$-torsion-free and $p$-adically complete.
+\end{lemma}
+
+\begin{proof}
+$\qint{g}\bmod t=g\ne 0$ in the domain $R/tR=\Z_p$, so $(t,\qint{g})$ is a regular sequence and multiplication by $t$ is injective on $R/\qint{g}$. For the isomorphism: $\qint{g}=\prod_{d\mid g,\,d>1}\Phi_d(q)$. If $d$ is not a power of $p$, then $\Phi_d(1)\in\Z_p^\times$, so $\Phi_d(1+t)$ is a unit. For $1\le j\le k$, $\Phi_{p^j}(1+t)$ has constant term $\Phi_{p^j}(1)=p$ and is Eisenstein at $p$ of degree $\varphi(p^j)$. Removing the unit factors gives the isomorphism, and freeness of rank $p^k-1$ follows because $\qint{p^k}=(q^{p^k}-1)/(q-1)$ is, up to a unit, a product of Eisenstein polynomials.
+\end{proof}
+
+\subsubsection{Passage to \texorpdfstring{$\cD(R)$}{D(R)} and \texorpdfstring{$\cD_{\comp}(R)$}{D\_comp(R)}}
+Each $K_{\mathbf a}$ is perfect, hence compact.
+
+\emph{Uncompleted $\cD(R)$.}
+\[
+  \Hom_{\cD(R)}(C,C)=\prod_{\mathbf a}\Hom_{\cD(R)}\!\Bigl(K_{\mathbf a},\textstyle\bigoplus_{\mathbf b}K_{\mathbf b}\Bigr)\cong\prod_{\mathbf a}\bigoplus_{\mathbf b}\Hom_{\cD(R)}(K_{\mathbf a},K_{\mathbf b}).
+\]
+Every summand is $R$ or $R/\qint{g}$, hence $t$-torsion-free; direct sums and products preserve $t$-torsion-freeness. So $\Hom_{\cD(R)}(C,C)[t]=0$.
+
+\emph{Completed $\cD_{\comp}(R)$.} By the derived-completeness adjunction and compactness,
+\[
+  \RHom_R(\widehat C,\widehat C)\simeq\RHom_R(C,\widehat C)\simeq\prod_{\mathbf a}L\Lambda_{(p,t)}\!\Bigl(\textstyle\bigoplus_{\mathbf b}\RHom_R(K_{\mathbf a},K_{\mathbf b})\Bigr).
+\]
+Fix $\mathbf a$ and $i$, and let $M:=H^i\bigl(\bigoplus_{\mathbf b}\RHom_R(K_{\mathbf a},K_{\mathbf b})\bigr)=\bigoplus_\alpha N_\alpha$, each $N_\alpha$ equal to $R$ or $R/\qint{p^k}$, hence $p$-torsion-free, $t$-torsion-free and already $p$-adically complete.
+\begin{itemize}[leftmargin=2em]
+\item Since $M$ is $p$-torsion-free, $L\Lambda_p(M)\simeq\widehat M_p$ sits in degree $0$. Moreover $\widehat M_p=\varprojlim_r\bigl(\bigoplus_\alpha N_\alpha/p^rN_\alpha\bigr)$ injects into $\prod_\alpha\widehat{N_\alpha}_p=\prod_\alpha N_\alpha$, which is $t$-torsion-free; so $\widehat M_p$ is $t$-torsion-free.
+\item Since $\widehat M_p$ is $t$-torsion-free, $L\Lambda_{(p,t)}(M)\simeq\varprojlim_s(\widehat M_p/t^s\widehat M_p)$ sits in degree $0$ and is $t$-torsion-free: if $t(x_s)=0$, then $tx_{s+1}\in t^{s+1}\widehat M_p$, so $x_{s+1}\in t^s\widehat M_p$ and $x_s=0$.
+\end{itemize}
+Thus $H^0$ of the completed complex is $t$-torsion-free for each $\mathbf a$; taking the product over $\mathbf a$ gives $\Hom_{\cD_{\comp}(R)}(\widehat C,\widehat C)[t]=0$. This proves Theorem~\ref{thm:B}, using Lemma~\ref{lem:obstruction}(2). \qed
+
+\subsection{Automatic rational compatibility}\label{subsec:rationalcompat}
+
+\begin{proposition}\label{prop:rationalcompat}
+Over $\Q[[t]]$ and over $\Q_p[[t]]$, the existence of some filtered homotopy between a filtered lift and the rationalized comparison on coordinate $\A^n$ is automatic, for every $n\ge 1$.
+\end{proposition}
+
+\begin{proof}
+Over $\Q[[t]]$ (resp.\ $\Q_p[[t]]$) every $\qint{g}$ is a unit, so the coordinate $q$-de Rham complex of $\A^n$ is quasi-isomorphic to $\Q[[t]][0]$ (resp.\ $\Q_p[[t]][0]$), and $\Hom_{\cD}$ of it with itself is the coefficient ring, which is $t$-torsion-free. Lemma~\ref{lem:obstruction} then gives the claim. This gives the (c) $2$-cell over $\Q[[t]]$ and the $(c_p)$ $2$-cell over $\Q_p[[t]]$.
+\end{proof}
+
+What is \emph{not} automatic is that the (c) and $(c_p)$ homotopies agree on the overlap $\widehat S_p[1/p][[t]]$. On $\A^1$ and $\A^2$ that overlap is secured by the explicit homotopy of Section~\ref{sec:homotopy}; for $n\ge 3$ it is open.
+
+\begin{remark}[Scope]\label{rem:zeroscope}
+Theorem~\ref{thm:B} is a statement about modules in $\cD(\Z_p[[t]])$ and $\cD_{\comp}(\Z_p[[t]])$. It is not adopted as uniqueness (a contractible mapping space) in $\AniAlg^{q\text{-Hdg}}$. It concerns coordinate affine space with its coordinate framing; the weight decomposition is special to that case. The chain-level ambiguity of filtered homotopies in Section~\ref{subsec:onecell} concerns homotopies between maps and is unaffected.
+\end{remark}
+
+\section{All-orders rational shear homotopy, uniform \texorpdfstring{$p$}{p}-adic bounds, and chain-level \texorpdfstring{$1$}{1}-cell ambiguity}\label{sec:homotopy}
+
+\subsection{Setup and notation}\label{subsec:rathsetup}
+Let $R_{\loc}=\Q[q,\ \qint{n}^{-1}:n\ge 1]\hookrightarrow\Q[[t]]$. Since $\qint{n}\equiv n\pmod t$, every $\qint{n}$ is a unit in $\Q[[t]]$. Every element of $R_{\loc}$ is regular at $q=1$, so for $f\in R_{\loc}$, $f\in tR_{\loc}$ if and only if $f|_{q=1}=0$.
+
+\subsubsection{The \texorpdfstring{$\A^1$}{A\^{}1} translation}
+$S=\Z[x]$, frames $\sq_1=(x)$, $\sq_2=(u)=(x+1)$, $\dd u=\dd x$. With $\Thetarat:=\Psi_{\sq_2}^{-1}\circ\Psi_{\sq_1}$, one has $\Thetarat^0(x^a)=(u-1)^a$ and $\Thetarat^1(x^{a-1}\,\dd x)=\frac1{\qint{a}}\qder_u\bigl((u-1)^a\bigr)\dd u$, while $\Phiall^{\A^1}(x^a)=P_a(u)$ and $\Phiall^{\A^1}(x^{a-1}\,\dd x)=P_{a-1}(u)\,\dd u$.
+
+\subsubsection{The \texorpdfstring{$\A^2$}{A\^{}2} shear}
+$S=\Z[x,y]$, frames $\sq_1=(x,y)$, $\sq_2=(u,v)=(x+y,y)$, so $x=u-v$, $y=v$, $\dd x=\dd u-\dd v$, $\dd y=\dd v$, $\dd x\wedge\dd y=\dd u\wedge\dd v$. The operators are
+\begin{gather*}
+\qder_uf=\frac{f(qu,v)-f(u,v)}{(q-1)u},\qquad \qder_vf=\frac{f(u,qv)-f(u,v)}{(q-1)v},\\
+h_u(u^mv^n)=\frac{\qint{m+1}}{m+1}u^mv^n,\qquad h_v(u^mv^n)=\frac{\qint{n+1}}{n+1}u^mv^n .
+\end{gather*}
+On monomials,
+\begin{equation}\label{eq:phiall2}
+\begin{aligned}
+\Phiall^0(x^ay^b)&=P_a(u,v)\,v^b,\\
+\Phiall^1(x^{a-1}y^b\,\dd x)&=P_{a-1}(u,v)\,v^b\,\dd u-T_v\bigl(P_{a-1}(u,v)\,v^b\bigr)\,\dd v,\\
+\Phiall^1(x^ay^{b-1}\,\dd y)&=P_a(u,v)\,v^{b-1}\,\dd v,\\
+\Phiall^2(x^{a-1}y^{b-1}\,\dd x\wedge\dd y)&=P_{a-1}(u,v)\,v^{b-1}\,\dd u\wedge\dd v,
+\end{aligned}
+\end{equation}
+and
+\begin{equation}\label{eq:thetarat}
+\begin{aligned}
+\Thetarat^0(x^ay^b)&=(u-v)^av^b,\\
+\Thetarat^1(x^{a-1}y^b\,\dd x)&=\tfrac{a}{\qint{a}}h_u\bigl((u-v)^{a-1}v^b\bigr)\dd u-\tfrac{a}{\qint{a}}h_v\bigl((u-v)^{a-1}v^b\bigr)\dd v,\\
+\Thetarat^1(x^ay^{b-1}\,\dd y)&=\tfrac{b}{\qint{b}}h_v\bigl((u-v)^av^{b-1}\bigr)\dd v,\\
+\Thetarat^2(x^{a-1}y^{b-1}\,\dd x\wedge\dd y)&=\tfrac{ab}{\qint{a}\qint{b}}h_uh_v\bigl((u-v)^{a-1}v^{b-1}\bigr)\dd u\wedge\dd v .
+\end{aligned}
+\end{equation}
+Define $H=(H^1,H^2)$ by
+\begin{equation}\label{eq:Hdef}
+\begin{aligned}
+H^1(x^{a-1}y^b\,\dd x)&:=\frac{(u-v)^a-P_a(u,v)}{\qint{a}}\,v^b &&(a\ge 1,\ b\ge 0),\\
+H^1(x^ay^{b-1}\,\dd y)&:=0 &&(a\ge 0,\ b\ge 1),\\
+H^2(x^{a-1}y^{b-1}\,\dd x\wedge\dd y)&:=\frac1{\qint{a}}\Bigl[\frac{b}{\qint{b}}h_v\bigl((u-v)^av^{b-1}\bigr)-P_a(u,v)\,v^{b-1}\Bigr]\dd v\\
+&\hspace{8em}(a,b\ge 1).
+\end{aligned}
+\end{equation}
+The identification of $\Psi_\sq$ with the canonical Adams-equivariant rationalization is used as in \cite{Wqh} (\texttt{def:qHodgeFiltration}, \texttt{lem:Compatibility\allowbreak Check}) and \cite{Wku} (\texttt{lem:psiRrational}, \texttt{lem:Profinite\allowbreak RationalCompatibilityCheck}), as is the reading of (c)/$(c_p)$ in \cite[Definition~3.2]{Wqh}.
+
+\begin{theorem}\label{thm:C}
+\leavevmode
+\begin{enumerate}[leftmargin=2em]
+\item On $\A^1$, $H^1(x^{a-1}\,\dd x)=\bigl((u-1)^a-P_a(u)\bigr)/\qint{a}$ satisfies $\Thetarat-\Phiall^{\A^1}=\ddq{2}H^1+H^1\ddq{1}$ to all orders in $t$, and $t\mid H^1$.
+\item On $\A^2$, the $H$ of \eqref{eq:Hdef} satisfies $\Thetarat-\Phiall=\ddq{2}H+H\ddq{1}$ on every basis element in degrees $0,1,2$, for all $a,b\ge 0$, and $t\mid H$.
+\item Writing $H^i=\sum_{m\ge 1}t^mH^i_m$, for every $m\ge 1$, every prime $p$ and all $a,b$,
+\[
+  \vp\bigl(H^1_m(x^{a-1}y^b\,\dd x)\bigr)\ge -m,\qquad
+  \vp\bigl(H^2_m(x^{a-1}y^{b-1}\,\dd x\wedge\dd y)\bigr)\ge -m-2\lfloor\log_p m\rfloor-1 .
+\]
+The first bound is attained. The second is a lower bound and is not claimed to be attained.
+\item Consequently $H$ extends uniquely and continuously to $\widehat S_p[1/p][[t]]$ for every prime $p$ (including $p=2$), which realizes the (c)/$(c_p)$ overlap for this single $H$ on $\A^1$ and $\A^2$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The homotopy identity on \texorpdfstring{$\A^1$}{A\^{}1}}\label{subsec:A1homotopy}
+Since $\qder_uP_a(u)=\qint{a}P_{a-1}(u)$: in degree $0$, $(H^1\ddq{1})(x^a)=H^1(\qint{a}x^{a-1}\,\dd x)=(u-1)^a-P_a(u)=(\Thetarat^0-\Phiall^0)(x^a)$ (and $0=0$ for $a=0$); in degree $1$, $(\ddq{2}H^1)(x^{a-1}\,\dd x)=\frac1{\qint{a}}\qder_u\bigl((u-1)^a-P_a(u)\bigr)\dd u=(\Thetarat^1-\Phiall^1)(x^{a-1}\,\dd x)$. At $q=1$, $(u-1)^a-P_a(u)=0$ and $\qint{a}=a\ne 0$, so $t\mid H^1$. This proves Theorem~\ref{thm:C}(1).
+
+\subsection{Operator identities}\label{subsec:lemmaA}
+
+\begin{lemma}\label{lem:A}
+For all $a\ge 1$, $b\ge 0$ in $S\otimes R_{\loc}$:
+\begin{enumerate}[leftmargin=2em]
+\item $\qder_u=h_u\circ\partial_u$, $\qder_v=h_v\circ\partial_v$, $\qder_u\circ h_v=h_v\circ\qder_u$, $h_u\circ h_v=h_v\circ h_u$.
+\item $\qder_u\bigl((u-v)^av^b\bigr)=a\,h_u\bigl((u-v)^{a-1}v^b\bigr)$ and $\qder_v\bigl((u-v)^av^b\bigr)=-a\,h_v\bigl((u-v)^{a-1}v^b\bigr)+b\,h_v\bigl((u-v)^av^{b-1}\bigr)$ (the second term is $0$ if $b=0$).
+\item $\qder_uP_a(u,v)=\qint{a}P_{a-1}(u,v)$ and $\qder_vP_a(u,v)=-\qint{a}T_vP_{a-1}(u,v)$.
+\item $\qder_v\bigl(P_a(u,v)v^b\bigr)=-\qint{a}T_v\bigl(P_{a-1}(u,v)v^b\bigr)+\qint{b}P_a(u,v)v^{b-1}$ (the second term is $0$ if $b=0$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) On $u^mv^n$: $h_u(\partial_u(u^mv^n))=m\cdot\frac{\qint{m}}{m}u^{m-1}v^n=\qint{m}u^{m-1}v^n=\qder_u(u^mv^n)$ ($0=0$ for $m=0$); likewise for $v$. The operators $h_u,\qder_u$ act only on the $u$-exponent and $h_v,\qder_v$ only on the $v$-exponent, so the stated pairs commute.
+
+(2) From (1) together with $\partial_u((u-v)^av^b)=a(u-v)^{a-1}v^b$ and $\partial_v((u-v)^av^b)=-a(u-v)^{a-1}v^b+b(u-v)^av^{b-1}$.
+
+(3) $P_a(qu,v)=(qu-v)\prod_{r=1}^{a-1}(qu-q^rv)=q^{a-1}(qu-v)P_{a-1}(u,v)$ and $P_a(u,v)=(u-q^{a-1}v)P_{a-1}(u,v)$, so $P_a(qu,v)-P_a(u,v)=(q^au-q^{a-1}v-u+q^{a-1}v)P_{a-1}=(q^a-1)u\,P_{a-1}$; dividing by $(q-1)u$ gives $\qder_uP_a=\qint{a}P_{a-1}$. Likewise $P_a(u,qv)=(u-q^av)T_vP_{a-1}$ and $P_a(u,v)=(u-v)T_vP_{a-1}$, so $P_a(u,qv)-P_a(u,v)=-(q^a-1)v\,T_vP_{a-1}$, giving $\qder_vP_a=-\qint{a}T_vP_{a-1}$.
+
+(4) Apply the $q$-Leibniz rule $\qder_v(FG)=\qder_v(F)T_v(G)+F\,\qder_v(G)$ with $F=P_a$, $G=v^b$, using $T_v(P_{a-1})T_v(v^b)=T_v(P_{a-1}v^b)$.
+\end{proof}
+
+\subsection{The homotopy identity on \texorpdfstring{$\A^2$}{A\^{}2}, all degrees}\label{subsec:A2homotopy}
+We check $(\Thetarat-\Phiall)(\omega)=(\ddq{2}H+H\ddq{1})(\omega)$ on each basis element.
+
+\emph{Degree $0$, $\omega=x^ay^b$.} If $a=0$, then $\ddq{1}(y^b)=\qint{b}y^{b-1}\,\dd y$ ($0$ if $b=0$), and $H^1$ kills $\dd y$-terms, so $(H^1\ddq{1})(y^b)=0=v^b-v^b$. If $a\ge 1$, then $\ddq{1}(x^ay^b)=\qint{a}x^{a-1}y^b\,\dd x+\qint{b}x^ay^{b-1}\,\dd y$, so $(H^1\ddq{1})(x^ay^b)=\qint{a}\cdot\frac{(u-v)^a-P_a}{\qint{a}}v^b=(u-v)^av^b-P_av^b$.
+
+\emph{Degree $1$, $\dd y$-basis, $\omega=x^ay^{b-1}\,\dd y$ ($b\ge 1$).} Here $\ddq{2}H^1(\omega)=0$ and $\ddq{1}\omega=\qint{a}x^{a-1}y^{b-1}\,\dd x\wedge\dd y$ ($0$ if $a=0$). If $a=0$, the left side is $0$ and the right side is $\bigl(\frac{b}{\qint{b}}\frac{\qint{b}}{b}v^{b-1}-v^{b-1}\bigr)\dd v=0$. If $a\ge 1$, $\qint{a}H^2(x^{a-1}y^{b-1}\,\dd x\wedge\dd y)=\bigl[\frac{b}{\qint{b}}h_v((u-v)^av^{b-1})-P_av^{b-1}\bigr]\dd v=(\Thetarat^1-\Phiall^1)(\omega)$.
+
+\emph{Degree $1$, $\dd x$-basis, $\omega=x^{a-1}y^b\,\dd x$ ($a\ge 1$).} Here $\ddq{1}\omega=-\qint{b}x^{a-1}y^{b-1}\,\dd x\wedge\dd y$ ($0$ if $b=0$), and $H^2$ has no $\dd u$-component. The $\dd u$-component, by Lemma~\ref{lem:A}(2),(3), is
+\[
+\qder_u\!\left(\frac{(u-v)^a-P_a}{\qint{a}}v^b\right)=\frac1{\qint{a}}\Bigl(a\,h_u\bigl((u-v)^{a-1}v^b\bigr)-\qint{a}P_{a-1}v^b\Bigr)=\frac{a}{\qint{a}}h_u\bigl((u-v)^{a-1}v^b\bigr)-P_{a-1}v^b .
+\]
+The $\dd v$-component of $\qder_v(H^1\omega)$, by Lemma~\ref{lem:A}(2),(4), is
+\[
+\frac1{\qint{a}}\Bigl(-a\,h_v\bigl((u-v)^{a-1}v^b\bigr)+b\,h_v\bigl((u-v)^av^{b-1}\bigr)+\qint{a}T_v(P_{a-1}v^b)-\qint{b}P_av^{b-1}\Bigr).
+\]
+If $b=0$, the terms carrying $b$ and $\qint{b}$ vanish and $H^2\ddq{1}\omega=0$, leaving $-\frac{a}{\qint{a}}h_v((u-v)^{a-1})+T_vP_{a-1}$. If $b\ge 1$, adding $(H^2\ddq{1}\omega)|_{\dd v}=-\qint{b}H^2(x^{a-1}y^{b-1}\,\dd x\wedge\dd y)|_{\dd v}=-\frac1{\qint{a}}\bigl(b\,h_v((u-v)^av^{b-1})-\qint{b}P_av^{b-1}\bigr)$ cancels the two middle terms and leaves $-\frac{a}{\qint{a}}h_v((u-v)^{a-1}v^b)+T_v(P_{a-1}v^b)=(\Thetarat^1-\Phiall^1)(\omega)|_{\dd v}$.
+
+\emph{Degree $2$, $\omega=x^{a-1}y^{b-1}\,\dd x\wedge\dd y$ ($a,b\ge 1$).} Here $\ddq{1}\omega=0$ and $\ddq{2}(F\,\dd v)=\qder_u(F)\,\dd u\wedge\dd v$. By Lemma~\ref{lem:A}(1)--(3),
+\begin{align*}
+(\ddq{2}H^2)(\omega)&=\frac1{\qint{a}}\left[\frac{b}{\qint{b}}h_v\Bigl(\qder_u\bigl((u-v)^av^{b-1}\bigr)\Bigr)-\qder_u(P_a)v^{b-1}\right]\dd u\wedge\dd v\\
+&=\frac1{\qint{a}}\left[\frac{b}{\qint{b}}h_v\Bigl(a\,h_u\bigl((u-v)^{a-1}v^{b-1}\bigr)\Bigr)-\qint{a}P_{a-1}v^{b-1}\right]\dd u\wedge\dd v\\
+&=\left[\frac{ab}{\qint{a}\qint{b}}h_uh_v\bigl((u-v)^{a-1}v^{b-1}\bigr)-P_{a-1}v^{b-1}\right]\dd u\wedge\dd v .
+\end{align*}
+
+\emph{Filtration.} At $q=1$: $P_a=(u-v)^a$, $h_v=\id$, $\frac{b}{\qint{b}}=1$, so
+\[
+\begin{aligned}
+H^1(x^{a-1}y^b\,\dd x)\big|_{q=1}&=\frac{(u-v)^a-(u-v)^a}{a}v^b=0,\\
+H^2(x^{a-1}y^{b-1}\,\dd x\wedge\dd y)\big|_{q=1}&=\frac1a\bigl[(u-v)^av^{b-1}-(u-v)^av^{b-1}\bigr]\dd v=0 .
+\end{aligned}
+\]
+Hence $t\mid H$ and $H(F^k)\subseteq F^k$ for every $k\ge 0$. This proves Theorem~\ref{thm:C}(2).
+
+\begin{remark}[First-order expansion]\label{rem:firstorder}
+Expanding $P_a(u,v)=(u-v)^a-t\binom{a}{2}(u-v)^{a-1}v+O(t^2)$, $\frac{b}{\qint{b}}=1-\frac{b-1}{2}t+O(t^2)$ and $h_v(f)=f+\frac t2v\partial_vf+O(t^2)$ gives
+\[
+H^1(x^{a-1}y^b\,\dd x)=\frac t2(a-1)\,x^{a-1}y^{b+1}+O(t^2),\qquad
+H^2(x^{a-1}y^{b-1}\,\dd x\wedge\dd y)=t\,\frac{a-2}{2}\,x^{a-1}y^b\,\dd y+O(t^2).
+\]
+\end{remark}
+
+\subsection{Uniform \texorpdfstring{$p$}{p}-adic bounds}\label{subsec:bounds}
+Throughout, $\vp$ of a polynomial in $\Q[x,y]$ is the minimal $p$-adic valuation of its coefficients, and $p$ is any prime. We use repeatedly that $p^j\ge 2^j\ge j+1$ for $j\ge 1$.
+
+\begin{lemma}\label{lem:step1}
+For all $n\ge 1$ and $m\ge 0$, $\vp\bigl([t^m]\tfrac{n}{\qint{n}}\bigr)\ge -m$.
+\end{lemma}
+
+\begin{proof}
+$\frac{\qint{n}}{n}=\frac{(1+t)^n-1}{nt}=1+\sum_{j=1}^{n-1}\frac1{j+1}\binom{n-1}{j}t^j=:1+u_n(t)$. So $[t^m]\frac{n}{\qint{n}}=[t^m]\sum_{s\ge 0}(-1)^su_n(t)^s$ is a $\Z$-linear combination of products $\prod_{i=1}^s\frac1{j_i+1}\binom{n-1}{j_i}$ with $j_1+\dots+j_s=m$, $j_i\ge 1$. Since $\vp(j+1)\le j$, $\sum_i\vp(j_i+1)\le m$.
+\end{proof}
+
+\begin{proposition}\label{prop:H1bound}
+$\vp\bigl(H^1_m(x^{a-1}y^b\,\dd x)\bigr)\ge -m$ for all $m\ge 1$ and all $a\ge 1$, $b\ge 0$.
+\end{proposition}
+
+\begin{proof}
+In $(x,y)=(u-v,v)$ coordinates, $u-q^rv=x-((1+t)^r-1)y$, so
+\[
+x^a-P_a(x+y,y)=\sum_{k=1}^a(-1)^{k-1}e_k\bigl((1+t)^0-1,\dots,(1+t)^{a-1}-1\bigr)x^{a-k}y^k .
+\]
+At $t^j$ ($j\ge 1$) only $1\le k\le j$ contribute, and the coefficient of $t^jx^{a-k}y^k$ is $(-1)^{k-1}F_{k,j}(a)$ with
+\[
+F_{k,j}(a)=\sum_{\substack{l_1+\dots+l_k=j\\ l_i\ge 1}}\ \sum_{0\le r_1<\dots<r_k\le a-1}\binom{r_1}{l_1}\cdots\binom{r_k}{l_k}.
+\]
+Here $F_{k,j}(a)\in\Z$ for all $a\ge 0$, $F_{k,j}(0)=0$, and $\deg F_{k,j}\le j+k\le 2j$. Expanding in the integer-valued binomial basis, $F_{k,j}(a)=\sum_{d=1}^{2j}c_d\binom{a}{d}$ with $c_d\in\Z$, so
+\[
+\frac{F_{k,j}(a)}{a}=\sum_{d=1}^{2j}\frac{c_d}{d}\binom{a-1}{d-1},\qquad \vp\!\left(\frac{F_{k,j}(a)}{a}\right)\ge -\lfloor\log_p2j\rfloor .
+\]
+Since $p^j\ge 2^j\ge 2j$, $\lfloor\log_p2j\rfloor\le j$. Multiplying $\frac{x^a-P_a(x+y,y)}{a}y^b$ by $\frac{a}{\qint{a}}$, whose $t^{m-j}$-coefficient has $\vp\ge -(m-j)$ by Lemma~\ref{lem:step1}, gives $\vp\ge -(m-j)-j=-m$ for each $1\le j\le m$.
+\end{proof}
+
+\begin{proposition}[Attainment]\label{prop:attained}
+On the $\A^1$ translation homotopy at $a=2$, $H^1(x\,\dd x)=\frac{tx}{2+t}=\sum_{m\ge 1}(-1)^{m-1}2^{-m}t^mx$, so $v_2(H^1_m(x\,\dd x))=-m$ for every $m\ge 1$.
+\end{proposition}
+
+\begin{proof}
+$P_2(u)=(u-1)(u-q)$, so $(u-1)^2-P_2(u)=(u-1)(q-1)=tx$ with $x=u-1$, and $\qint{2}=2+t$. (On $\A^2$, $H^1(x^{a-1}y^b\,\dd x)$ vanishes for $a=1$, so the witness is read on $\A^1$.)
+\end{proof}
+
+\begin{proposition}\label{prop:H2bound}
+$\vp\bigl(H^2_m(x^{a-1}y^{b-1}\,\dd x\wedge\dd y)\bigr)\ge -m-2\lfloor\log_p m\rfloor-1$ for all $a,b\ge 1$, $m\ge 1$ and every prime $p$.
+\end{proposition}
+
+\begin{proof}
+On $v$-monomials, $h_v(v^n)=\frac{\qint{n+1}}{n+1}v^n=\sum_{j\ge 0}\frac{t^j}{j+1}\binom{n}{j}v^n$, so $h_v=\sum_{j\ge 0}\frac{t^j}{j+1}\binom{v\partial_v}{j}$. In $(x,y)$ coordinates $v=y$ and $\partial_v|_u=\partial_y-\partial_x$, so by the binomial theorem for the commuting derivations $\partial_y,-\partial_x$,
+\begin{equation}\label{eq:hvexp}
+h_v(x^ay^{b-1})=\sum_{j\ge 0}\frac{t^j}{j+1}\sum_{r=0}^j(-1)^r\binom{a}{r}\binom{b-1}{j-r}x^{a-r}y^{b-1+r}.
+\end{equation}
+The $r=0$ slice is $\sum_j\frac{t^j}{j+1}\binom{b-1}{j}x^ay^{b-1}=\frac{\qint{b}}{b}x^ay^{b-1}$, so multiplying by $\frac{b}{\qint{b}}$ gives exactly $x^ay^{b-1}$, which cancels the $r=0$ part of $P_a(x+y,y)y^{b-1}$ to all orders in $t$.
+
+By \eqref{eq:Hdef}, for each $r\ge 1$ the coefficient of $x^{a-r}y^{b-1+r}\,\dd v$ in $H^2(x^{a-1}y^{b-1}\,\dd x\wedge\dd y)$ is $\frac1{\qint{a}}$ times the coefficient of $x^{a-r}y^{b-1+r}$ in $\frac{b}{\qint{b}}h_v(x^ay^{b-1})-P_a(x+y,y)y^{b-1}$. Write $\frac1{\qint{a}}=\frac1a\cdot\frac{a}{\qint{a}}$ and bound the two contributions separately.
+
+\emph{First contribution.} By \eqref{eq:hvexp}, the $r$-part of $h_v(x^ay^{b-1})$ is a sum of terms $\frac{t^j}{j+1}(-1)^r\binom{a}{r}\binom{b-1}{j-r}$ with $j\ge r\ge 1$. Dividing by $a$,
+\[
+  \frac1a\binom{a}{r}=\frac1r\binom{a-1}{r-1},
+\]
+and $\binom{a-1}{r-1},\binom{b-1}{j-r}\in\Z$. A $t^m$-coefficient of the first contribution is a sum of products of
+\begin{itemize}[leftmargin=2em]
+\item $[t^l]\frac{a}{\qint{a}}$, with $\vp\ge -l$ (Lemma~\ref{lem:step1});
+\item $[t^s]\frac{b}{\qint{b}}$, with $\vp\ge -s$ (Lemma~\ref{lem:step1});
+\item $\frac{1}{j+1}\cdot\frac1r\cdot(\text{integer})$, coming from $t^j$ in \eqref{eq:hvexp};
+\end{itemize}
+with $l+s+j=m$ and $1\le r\le j\le m$. Hence
+\[
+  \vp\ \ge\ -l-s-\vp(j+1)-\vp(r).
+\]
+Now $\vp(j+1)\le\lfloor\log_p(j+1)\rfloor\le\lfloor\log_p(m+1)\rfloor\le\lfloor\log_p m\rfloor+1$: indeed $m+1\le m^2$ for $m\ge 2$, while for $m=1$ one has $j=1$ and $\vp(2)\le 1$. Also $\vp(r)\le\lfloor\log_pr\rfloor\le\lfloor\log_pj\rfloor\le\lfloor\log_pm\rfloor$. Therefore, counting both logarithmic losses,
+\[
+  \vp\ \ge\ -(l+s+j)-\bigl(\lfloor\log_pm\rfloor+1\bigr)-\lfloor\log_pm\rfloor\ =\ -m-2\lfloor\log_pm\rfloor-1 .
+\]
+
+\emph{Second contribution.} The $r$-part of $\frac{x^a-P_a(x+y,y)}{\qint{a}}y^{b-1}$ has $\vp\ge -m$ at $t^m$ by the proof of Proposition~\ref{prop:H1bound}. Since $-m\ge -m-2\lfloor\log_pm\rfloor-1$, the claimed bound holds for the sum.
+\end{proof}
+
+\begin{remark}[On the constant]\label{rem:sharper}
+The bound of Proposition~\ref{prop:H2bound} counts both losses $\vp(j+1)$ and $\vp(r)$ logarithmically. If instead one uses $\vp(j+1)\le j$, which holds because $p^{\vp(j+1)}\le j+1$ and $p^v\ge v+1$, the same estimate gives $\vp\ge -l-s-j-\vp(r)\ge -m-\lfloor\log_pm\rfloor$. We record the conservative bound as the proved statement; the sharper bound $-m-\lfloor\log_p m\rfloor$ is consistent with all finite boxes tested by the verifier of Section~\ref{sec:comp} ($1\le a,b\le 10$, $1\le m\le 4$, $p\in\{2,3,5\}$), but we do not rely on it. Both bounds are uniform in $(a,b)$ and finite for each $(m,p)$, so Theorem~\ref{thm:C}(4) is unaffected.
+\end{remark}
+
+\subsection{The (c)/\texorpdfstring{$(c_p)$}{(c\_p)} overlap}\label{subsec:overlap}
+Both bounds of Theorem~\ref{thm:C}(3) are independent of $(a,b)$, so for each $m$ the coefficients $H^i_m$ extend uniquely and continuously from $\Z_p[x,y]$ to $\widehat S_p[1/p]$. Hence the single explicit $H$ extends to $\widehat S_p[1/p][[t]]$ for every prime $p$, and the $(c_p)$ homotopy is its $p$-adic completion. This is the strict (c)/$(c_p)$ overlap on $\A^1$ and $\A^2$ for this $H$, and proves Theorem~\ref{thm:C}(4). Over $\Q[[t]]$ and $\Q_p[[t]]$ separately, existence of some filtered homotopy is automatic by Proposition~\ref{prop:rationalcompat}; abstract torsion-freeness does not supply compatibility of the two on their overlap, which is what the explicit $H$ and its bounds supply. The statement is strictly rational: $H$ inverts $2$ and every prime, as Proposition~\ref{prop:attained} shows.
+
+\subsection{Chain-level \texorpdfstring{$1$}{1}-cell ambiguity on \texorpdfstring{$\A^2$}{A\^{}2}}\label{subsec:onecell}
+Work over $R=\Q[[t]]$. Let $C_i=q\Omega^*_{\A^2/R,\sq_i}$ with the filtration \eqref{eq:qhodge}. The filtered mapping complex $\Hom_{\Fil}^\bullet(C_1,C_2)\subseteq\Hom_R^\bullet(C_1,C_2)$ is given in cohomological degree $n$ by $\Hom_R^n$ for $n\ge 0$ and $t^{-n}\Hom_R^n$ for $n<0$. So a $(-1)$-cochain is filtered if and only if it is divisible by $t$, and a $(-2)$-cochain if and only if it is divisible by $t^2$. Write $D(K)=\ddq{2}K-(-1)^{|K|}K\ddq{1}$, so $D(K)=\ddq{2}K+K\ddq{1}$ for $|K|=-1$. Two filtered homotopies from $\Phiall$ to $\Thetarat$ are equivalent up to filtered $2$-homotopy if their difference is $D(t^2M)$ for some $(-2)$-cochain $M$.
+
+\begin{theorem}\label{thm:D}
+Let $H$ be the homotopy of Theorem~\ref{thm:C}(2) on $\A^2$. For any $L_1\in\Hom_\Q(\Omega^2_{\A^2},\Omega^0_{\A^2})$, extended $R$-linearly and constant in $t$, put
+\[
+  H':=H+t\,(\ddq{2}L_1-L_1\ddq{1}),\qquad\text{i.e.}\quad \delta H^1=-t\,L_1\ddq{1},\ \ \delta H^2=+t\,\ddq{2}L_1 .
+\]
+Then $H'$ is a filtered chain homotopy from $\Phiall$ to $\Thetarat$. If $\dd L_1-L_1\dd\ne 0$ for the de Rham differential $\dd$, then $H'-H$ is not a filtered $2$-coboundary. For $L_1(\dd x\wedge\dd y)=x$ and $L_1(x^iy^j\,\dd x\wedge\dd y)=0$ for $(i,j)\ne(0,0)$,
+\[
+  \frac{H'-H}{t}\Big|_{q=1}=u-v\ \text{ on }y\,\dd x,\qquad
+  \frac{H'-H}{t}\Big|_{q=1}=\dd u-\dd v\ \text{ on }\dd x\wedge\dd y .
+\]
+On $\A^1$ the ambiguity vanishes.
+\end{theorem}
+
+\begin{proof}
+\emph{The perturbation is a cocycle.} $\delta H=t(\ddq{2}L_1-L_1\ddq{1})$ is $D(tL_1)$, since $|L_1|=-2$ is even, so $D(\delta H)=0$. Directly: on a $1$-form $\omega$, $\delta H^1(\omega)=-tL_1(\ddq{1}\omega)$, so $(\ddq{2}\delta H^1+\delta H^2\ddq{1})(\omega)=-t\,\ddq{2}L_1(\ddq{1}\omega)+t\,\ddq{2}L_1(\ddq{1}\omega)=0$; on $0$-forms, $\delta H^1\ddq{1}(f)=-tL_1(\ddq{1}^2f)=0$; on $2$-forms, $\ddq{2}\delta H^2=t\,\ddq{2}^2L_1=0$.
+
+\emph{Filtered homotopy.} $D(H')=D(H)+D(\delta H)=\Thetarat-\Phiall$, and $t\mid H$, $t\mid\delta H$, so $t\mid H'$.
+
+\emph{Non-triviality.} Any filtered $2$-coboundary $D(t^2M)$ is divisible by $t^2$. Modulo $t^2$, $\frac{\delta H}{t}\bmod t=\dd L_1-L_1\dd$, since $\ddq{i}\equiv\dd\pmod t$ and $L_1$ is independent of $t$. If this is nonzero, $\delta H\not\equiv 0\pmod{t^2}$.
+
+\emph{Witness.} $y\,\dd x=x^{a-1}y^b\,\dd x$ with $a=b=1$, and $\ddq{1}(y\,\dd x)=-\,\dd x\wedge\dd y$, so $\delta H^1(y\,\dd x)=-tL_1(-\,\dd x\wedge\dd y)=t(u-v)$, and $\delta H^1(y\,\dd x)/t|_{q=1}=u-v\ne 0$. Also $\delta H^2(\dd x\wedge\dd y)=t\,\ddq{2}(u-v)$, and at $q=1$, $\dd(u-v)=\dd u-\dd v$, so $\delta H^2(\dd x\wedge\dd y)/t|_{q=1}=\dd u-\dd v\ne 0$.
+
+\emph{$\A^1$.} $\Omega^2_{\A^1}=0$, so $\Hom_\Q(\Omega^2,\Omega^0)=0$; more directly, a $(-2)$-cochain sends $C_1^{i+2}$ to $C_2^i$, and $C_1$ is concentrated in degrees $0,1$.
+\end{proof}
+
+\begin{remark}\label{rem:onecellscope}
+Theorem~\ref{thm:D} is a statement about chain-level filtered homotopies of complexes of $R$-modules, up to filtered $2$-homotopies. Whether it induces non-uniqueness of path components in $\AniAlg^{q\text{-Hdg}}$ is open. It does not contradict Theorem~\ref{thm:B}, which concerns maps rather than homotopies between maps.
+\end{remark}
+
+\section{Curved-chart \'etale \texorpdfstring{$\delta$}{delta}-lifts, Pochhammer obstruction, and integral comparison modulo \texorpdfstring{$t^2$}{t\^{}2}}\label{sec:curved}
+
+\subsection{Setup}\label{subsec:curvedsetup}
+Let
+\[
+  S=\bigl(\Z_2[x,y,z]/(z^2+z-xy)\bigr)[w_1^{-1},w_2^{-1}],\qquad w_1=1+2z,\quad w_2=1+2z+y,
+\]
+a curved, non-toric smooth dimension-$2$ Artin--Schreier chart, with \'etale frames $\sq_1=(x,y)$ and $\sq_2=(u,v)=(x+z,y)$, whose Jacobian is $w_2/w_1\equiv 1+y\pmod 2$. Let $\widehat S$ be its $2$-adic completion. $P_1=\Z_2[x,y]\to S$ is \'etale since $\partial_z(z^2+z-xy)=w_1\in S^\times$, and $P_2=\Z_2[u,v]\to S$ is \'etale since $\partial_z(z^2+(1+v)z-uv)=w_2\in S^\times$. By \cite[Lemma~2.18]{BS} there are unique $\delta$-ring structures $(\widehat S_1,\delta_1)$, $(\widehat S_2,\delta_2)$ on $\widehat S$ lifting the toric structures $\varphi_1(x)=x^2,\varphi_1(y)=y^2$ and $\varphi_2(u)=u^2,\varphi_2(v)=v^2$.
+
+\begin{theorem}\label{thm:E}
+\leavevmode
+\begin{enumerate}[leftmargin=2em]
+\item (Proposition~\ref{prop:deltalifts}) The $\delta$-lifts $\delta_1(z)$, $\delta_2(z)$, $\delta_2(x)=xz-\delta_2(z)$ are given exactly by the displayed equations, and $\delta_2(f)-\delta_1(f)\equiv\delta_2(x)(\partial_xf)^2\pmod 2$ for all $f\in\widehat S$.
+\item (Proposition~\ref{prop:naive}) The naive Pochhammer $\Phi^0_{\naive}(x^2)=(u-z)(u-qz)$ extends to no integral chain map modulo $t^2$.
+\item (Theorem~\ref{thm:curvedmodt2}) The explicit map $c_{12}=\phi_\Q+t(\dd H_1+H_1\dd)\pmod{t^2}$ of \eqref{eq:curvedc12} is $2$-integral in all degrees and is a filtered chain isomorphism $\equiv\id\pmod t$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Exact \'etale \texorpdfstring{$\delta$}{delta}-lifts}\label{subsec:deltalifts}
+
+\begin{proposition}\label{prop:deltalifts}
+\leavevmode
+\begin{enumerate}[leftmargin=2em]
+\item $\delta_1(z)\in\widehat S$ is the unique $2$-adic root of $(1+2z^2)\delta_1(z)+2\delta_1(z)^2=z^3$, so $\delta_1(z)\equiv z^3\pmod 2$; and $\delta_1(u)=-xz+\delta_1(z)\equiv xz+z^3\pmod 2$.
+\item $\delta_2(z)\in\widehat S$ is the unique $2$-adic root of $(1+y^2+2z^2)\delta_2(z)+2\delta_2(z)^2=z^2(z+y+yz)$; and $\delta_2(x)=\delta_2(u-z)=xz-\delta_2(z)$.
+\item For every $f\in\widehat S$, $\delta_2(f)-\delta_1(f)\equiv\delta_2(x)(\partial_xf)^2\pmod 2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Write $\varphi_1(z)=z^2+2\delta_1(z)$. From $\varphi_1(z)^2+\varphi_1(z)=x^2y^2=(z^2+z)^2=z^4+2z^3+z^2$ one gets $2\bigl((1+2z^2)\delta_1(z)+2\delta_1(z)^2-z^3\bigr)=0$. $\widehat S$ is $2$-torsion-free and $1+2z^2\in\widehat S^\times$, so Hensel's lemma gives a unique solution. From $\varphi_1(u)=x^2+z^2+2\delta_1(z)=(x+z)^2-2xz+2\delta_1(z)$ one gets $\delta_1(u)=-xz+\delta_1(z)$.
+
+(2) Write $\varphi_2(z)=z^2+2\delta_2(z)$. From $\varphi_2(z)^2+(1+y^2)\varphi_2(z)=u^2y^2=(z^2+z+yz)^2$, dividing by $2$, one gets $(1+y^2+2z^2)\delta_2(z)+2\delta_2(z)^2=z^2(z+y+yz)$. Since $w_2^2=(1+y+2z)^2\equiv 1+y^2\pmod 2$ is a unit, $1+y^2+2z^2\in\widehat S^\times$, and Hensel gives uniqueness. From $\varphi_2(x)=u^2-\varphi_2(z)=(x+z)^2-z^2-2\delta_2(z)=x^2+2(xz-\delta_2(z))$ one gets $\delta_2(x)=xz-\delta_2(z)$.
+
+(3) Let $D(f):=(\delta_2(f)-\delta_1(f))\bmod 2$. From $\delta_i(f+g)=\delta_i(f)+\delta_i(g)-fg$ and $\delta_i(fg)\equiv f^2\delta_i(g)+g^2\delta_i(f)\pmod 2$, $D$ is a Frobenius-semilinear derivation of $S/2$. Since $S/2$ is \'etale over $\F_2[x,y]$, $D$ is determined by $D(x)=\delta_2(x)$ and $D(y)=0$, so $D(f)=\delta_2(x)(\partial_xf)^2$.
+\end{proof}
+
+\emph{Joint envelope.} Let $P_{12}:=\widehat S_1\widehat\otimes_{\Z_2}\widehat S_2\twoheadrightarrow\widehat S$, $J=\ker$, $\xi=u-x-z_1$, $\eta=v-y$. Then $(z_2-z_1)(z_2+z_1+1+v)=y\xi+(u-z_1)\eta$, and $W=z_2+z_1+1+v\equiv w_2$ is invertible in the $(2,t)$-completed $q$-divided power envelope $D_{12}$. By Lemma~\ref{lem:bs1610}, $D_{12}$ is discrete, derived $(2,t)$-complete and $(2,t)$-completely flat over $\Z_2[[t]]$, so Lemmas~\ref{lem:nzd} and \ref{lem:intersection} apply. By Lemma~\ref{lem:bs1622}, $\iota_i\colon\widehat{q\Omega}^{*,\sq_i}_{S/\Z_2}\xrightarrow{\sim}\mathrm{DR}_q(D_{12})$, and $c_{12}=\iota_2^{-1}\iota_1$.
+
+\subsection{Failure of the naive Pochhammer map}\label{subsec:naive}
+Let $\Phi^0_{\naive}(x^2):=(u-z_2)(u-qz_2)=u^2-\qint{2}\,uz_2+qz_2^2$.
+
+\begin{lemma}[Defect identity]\label{lem:defect}
+Identically in $D_{12}$,
+\[
+  \iota_2\bigl(\Phi^0_{\naive}(x^2)\bigr)-\iota_1(x^2)=\varphi(x_2-x)+\qint{2}(z_2^2-uz_2)+2\delta_2(z_2)\equiv -t\,\delta_2(z_2)\pmod{\qint{2}D_{12}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $x_2-x=u-z_2-x\in J\subset\fil^1D_{12}$, $\varphi(x_2-x)=u^2-z_2^2-2\delta_2(z_2)-x^2\in\qint{2}D_{12}$. Expanding the left-hand side gives the identity; the congruence uses $2\equiv -t\pmod{\qint{2}}$ and $\varphi(x_2-x)\in\qint{2}D_{12}$.
+\end{proof}
+
+Adding $+t\,\delta_2(z_2)$ repairs the defect at $a=2$: $\iota_2\bigl((u-z_2)(u-qz_2)+t\delta_2(z_2)\bigr)-\iota_1(x^2)=\varphi(x_2-x)+\qint{2}(z_2^2-uz_2+\delta_2(z_2))\in\qint{2}D_{12}$.
+
+\begin{proposition}\label{prop:naive}
+There is no integral chain map $F$, with $F\equiv\id\pmod t$, such that $F^0(x^2)=\Phi^0_{\naive}(x^2)\pmod{t^2}$.
+\end{proposition}
+
+\begin{proof}
+We have $\ddq{1}(x^2)=\qint{2}\,x\,\dd x=(2+t)\,x\,\dd x$, and the expansion modulo $t^2$
+\[
+  \Phi^0_{\naive}(x^2)=c_{12}^0(x^2)-t\,\delta_2(z)\pmod{t^2},
+\]
+where $c_{12}$ is the explicit map of Theorem~\ref{thm:curvedmodt2}; this follows from Lemma~\ref{lem:defect} together with the curvature repair above. Let $F$ be any chain map with $F\equiv\id\pmod t$ and $F^0(x^2)=\Phi^0_{\naive}(x^2)\pmod{t^2}$. Comparing $\ddq{2}F^0(x^2)=F^1\ddq{1}(x^2)$ with the same identity for $c_{12}$ modulo $t^2$, the difference of the degree-$0$ values is $-t\,\delta_2(z)$, whose differential contributes $-t\,\dd(\delta_2(z))$. Since $\ddq{1}(x^2)=(2+t)x\,\dd x\equiv 2x\,\dd x$ in the relevant $t^1$-component modulo $2$,
+\[
+  2\bigl(F^1_{t^1}(x\,\dd x)-c^1_{12,t^1}(x\,\dd x)\bigr)=-\,\dd(\delta_2(z))\ \not\equiv\ 0\pmod 2,
+\]
+with leading terms $x^2y^2\,\dd y+x^2y^3\,\dd x+x^3y^2\,\dd y\not\equiv 0\pmod 2$ in the coordinates of $S/2$. Equivalently, the forced value is $F^1(x\,\dd x)=c^1_{12}(x\,\dd x)-t\,d_q(\delta_2z)/\qint{2}$, which is integral only if $\dd(\delta_2(z))\equiv 0\pmod 2$. Hence no such integral $F$ exists.
+\end{proof}
+
+The non-vanishing $\dd(\delta_2(z))\not\equiv 0\pmod 2$ is an exact computation in $S/2$; it is also checked by the verifier of Section~\ref{sec:comp}. No reduction $D_{12}\to\widehat S$ at $q=-1$ is used.
+
+\subsection{Explicit integral comparison modulo \texorpdfstring{$t^2$}{t\^{}2}}\label{subsec:curvedmodt2}
+Let $\phi_\Q=\Psi_2^{-1}\circ\Psi_1$ be the canonical rational comparison, $\phi_\Q^0=\id$. Define the $\Z_2$-linear homotopy
+\begin{equation}\label{eq:curvedH1}
+  H_1^1(a\,\dd x+b\,\dd y)=-\tfrac12\,\delta_2(x)\,\partial_x(a),\qquad
+  H_1^2(c\,\dd x\wedge\dd y)=\tfrac12\Bigl(\delta_2(x)\,\partial_x(c)-\tfrac{xy}{w_2}\,c\Bigr)\dd y,
+\end{equation}
+and set
+\begin{equation}\label{eq:curvedc12}
+  c_{12}:=\phi_\Q+t\,(\dd H_1+H_1\dd)\pmod{t^2}.
+\end{equation}
+
+\begin{theorem}\label{thm:curvedmodt2}
+The map $c_{12}\bmod t^2$ is $2$-integral in all degrees, and is a filtered chain map $\equiv\id\pmod t$, hence a filtered chain isomorphism, with coefficients in $\Z_2$. On $0$-forms, $c_{12}^0(f)=f-t\,\delta_2(x)\,\partial_x^{[2]}(f)\pmod{t^2}$.
+\end{theorem}
+
+\begin{proof}
+\emph{$0$-forms.} $H_1^1(\dd f)=-\frac12\delta_2(x)f_{xx}=-\delta_2(x)\,\partial_x^{[2]}(f)\in\widehat S$, since $\partial_x^{[2]}$ is an integral Hasse--Schmidt derivation.
+
+\emph{Degrees $1,2$.} Since $2\phi_{\Q,1}$ and $2H_1$ are integral, integrality is equivalent to $2\Phi_{\Q,1}^1(\omega)+\dd(2H_1^1(\omega))+2H_1^2(\dd\omega)\equiv 0\pmod 2$ and $2\Phi_{\Q,1}^2(\eta)+\dd(2H_1^2(\eta))\equiv 0\pmod 2$ in $\Omega^*_{S/2}$. In $S/2$: $z^2+z=xy$, $\dd z=y\,\dd x+x\,\dd y$, $\partial_u=(1+y)^{-1}\partial_x$, $\partial_v=\partial_y+x(1+y)^{-1}\partial_x$.
+\begin{itemize}[leftmargin=2em]
+\item Differentiating $\delta_2(x)\equiv xz+\frac{z^2(z+y+yz)}{1+y^2}\pmod 2$ and using $z^4+z^2=x^2y^2$,
+\[
+  \dd(\delta_2(x))\equiv\frac{z^2}{1+y}\,\dd x+\frac{x(x+z^2)}{(1+y)^2}\,\dd y\pmod 2 .
+\]
+\item With $\alpha=\frac{a}{1+y}$, $\beta=b+\frac{x}{1+y}a$, expanding gives
+\[
+  2\Phi_{\Q,1}^1(a\,\dd x+b\,\dd y)\equiv a_x\,\dd(\delta_2(x))+\frac{xy}{1+y}(b_x-a_y)\,\dd y\pmod 2 .
+\]
+\item Since $a_{xx}\equiv b_{xx}\equiv 0\pmod 2$ and $a_{xy}\equiv -(b_x-a_y)_x\pmod 2$,
+\[
+\begin{aligned}
+  \dd(2H_1^1(\omega))+2H_1^2(\dd\omega)&\equiv a_x\,\dd(\delta_2(x))+\delta_2(x)a_{xy}\,\dd y+\delta_2(x)(b_x-a_y)_x\,\dd y\\
+  &\qquad+\frac{xy}{1+y}(b_x-a_y)\,\dd y
+  \equiv 2\Phi_{\Q,1}^1(\omega)\pmod 2 .
+\end{aligned}
+\]
+\item On $2$-forms $\eta=c\,\dd x\wedge\dd y$: $2\Phi_{\Q,1}^2(\eta)\equiv\bigl(\frac{z}{1+y}c_x+\frac{y}{1+y}c\bigr)\dd x\wedge\dd y$, while
+\[
+  \dd(2H_1^2(\eta))\equiv\partial_x\Bigl(\delta_2(x)c_x+\frac{xy}{1+y}c\Bigr)\dd x\wedge\dd y=\Bigl(\frac{z^2+xy}{1+y}c_x+\frac{y}{1+y}c\Bigr)\dd x\wedge\dd y,
+\]
+equal because $z^2+xy=z$ in $S/2$.
+\end{itemize}
+The computation is global on $S/2$, with no degree truncation. By construction, $c_{12}-\phi_\Q=t(\dd H_1+H_1\dd)\pmod{t^2}$ is $t$ times the coboundary of $H_1$ in the mapping complex. The coboundary of any map is null-homotopic and hence a chain map, and $\phi_\Q$ is a chain map, so $c_{12}\bmod t^2$ is a chain map. The displayed congruences show that this difference is $2$-integral in degrees $1$ and $2$; combined with the $0$-form computation, $c_{12}\bmod t^2$ is $2$-integral. Since $c_{12}\equiv\id\pmod t$, it is an isomorphism.
+\end{proof}
+
+\subsection{Canonicality, modulo \texorpdfstring{$t^3$}{t\^{}3}, and all orders}\label{subsec:curvedopen}
+
+\begin{remark}[Canonicality modulo $t^2$ is open]\label{rem:canonicality}
+An argument that the explicit $c_{12}$ of \eqref{eq:curvedc12} agrees with $\iota_2^{-1}\iota_1$ modulo $t^2$ by checking a $D_{12}$-homotopy on cohomology-type elements ($K^1(x\,\dd x)=g_2-\delta_2(x_2)$, $K^1(y\,\dd y)=g_{2,y}$, and the $H^2$ generator $xy\,\dd x\wedge\dd y$) does not establish canonicality. Over $\Z_2$, $\Omega$ is formal, so $\Hom_{\cD}(\Omega,\Omega)=\prod_i\bigl[\End(H^i)\oplus\Ext^1(H^i,H^{i-1})\bigr]$. Checking on cohomology generators controls the $\End(H^i)$ components, but not the $\Ext^1(H^i,H^{i-1})$ components (\lq\lq phantoms\rq\rq); for instance $\Ext^1(H^1,H^0)\ne 0$ since $H^1$ has $2$-torsion ($2\,x\,\dd x=\dd(x^2)$), and the negative control $\Psi$ (Proposition~\ref{prop:psi}) shows that such behaviour occurs. Closing this would need an integral homotopy on a full basis in $D_{12}\bmod t^2$, or a direct computation of the $\Ext^1$ components.
+\end{remark}
+
+\begin{remark}[Modulo $t^3$]\label{rem:modt3}
+A proposed formula with $H=tH_1+t^2H_2$, $H_2^1(a\,\dd x+b\,\dd y)=\tfrac14\delta_2(x)\,\partial_x(x\,\partial_xa)+\tfrac1{24}(\delta_2(x))^2\partial_x^3(a)$ and $c_{12}^0(f)=f-t\delta_2(x)\partial_x^{[2]}(f)+t^2(\delta_2(x))^2\partial_x^{[4]}(f)\pmod{t^3}$, is supported only by finite checks (no $2$-denominators and the chain-map identities on $31$ basis elements $\{x^iy^j:i+j\le 5\}\cup\{zx^iy^j:i+j\le 3\}$). We regard it as plausible but unproved.
+\end{remark}
+
+\begin{proposition}[All-orders existence]\label{prop:allexist}
+There exists an integral chain isomorphism representing $c_{12}$ with $c_{12}\equiv\id\pmod t$, to all orders, automatically filtered.
+\end{proposition}
+
+\begin{proof}
+$\widehat S$ is $2$-completely free, so $\widehat{q\Omega}^{*,\sq_i}$ is a bounded complex of $(2,t)$-completely free $\Z_2[[t]]$-modules. Since the target is derived $(2,t)$-complete, $\Hom_{\cD_{\comp}}$ equals chain-homotopy classes of chain maps. Lifting a modulo-$t$ chain homotopy between a representative of $c_{12}$ and $\id$ gives the claim. This gives no closed formula.
+\end{proof}
+
+\section{Filtered \v{C}ech framing obstructions at \texorpdfstring{$p=2$}{p=2}, unfiltered \texorpdfstring{$\E_\infty$}{E-infinity} independence, and Wagner's Remark 6.14 at \texorpdfstring{$p=2$}{p=2}}\label{sec:cech}
+
+\subsection{Setup and the Deligne--Illusie form}\label{subsec:cechsetup}
+Fix $p=2$, $A=\Z_2[[t]]$, $\qint{2}=2+t$. For a framing $\sq_i$ of a smooth $S$, let $D^1_{\sq_i}$ be the $(2,t)$-completed $q$-divided power envelope of the \v{C}ech nerve $P^1_{\sq_i}=\widehat S_i\widehat\otimes_{\Z_2}\widehat S_i\twoheadrightarrow\widehat S$. The lift of a coordinate differential $\dd T$ to $D^1_{\sq_i}$ is $\theta_{\sq_i}(\dd T)=T_1-T_0\in\fil^1D^1_{\sq_i}$. Set $g^{(i)}_{2,T}:=\varphi_i(T_1-T_0)/\qint{2}$. The exact identity in $D^1_{\sq_i}$ is
+\begin{equation}\label{eq:cechidentity}
+(T_1-T_0)^2=\qint{2}\,g^{(i)}_{2,T}-2\bigl(\delta_i(T_1)-\delta_i(T_0)\bigr)-2T_0(T_1-T_0)\equiv t\,g^{(i)}_{2,T}\pmod{(2,t^2)} .
+\end{equation}
+Since $\dd(\varphi_i(T))=2\bigl(T\,\dd T+\dd(\delta_i(T))\bigr)$, dividing by $\qint{2}=2+t$ and reducing modulo $(2,t^2)$ gives $\nabla_{q,\sq_i}\bigl(t\,g^{(i)}_{2,T}\bigr)\equiv\delta\bigl(t(T\,\dd T+\dd(\delta_i(T)))\bigr)\pmod{(2,t^2)}$. So the filtered \v{C}ech class attached to $[\dd T]$ in framing $i$ is
+\begin{equation}\label{eq:DIform}
+  \overline Q_1^{\sq_i}([\dd T])=t\bigl(T\,\dd T+\dd(\delta_i(T))\bigr)=\frac{t\,\varphi_i^*(\dd T)}{2}\ \in\ H^1\bigl(F^2/(2,t^2)\bigr)=t\cdot Z^1_{\dR}(S/2),
+\end{equation}
+the Deligne--Illusie form of the class. The framing-dependent part is $t\,\dd(\delta_i(T))$.
+
+\begin{theorem}\label{thm:F1}
+The filtered \v{C}ech framing differences at $p=2$ are:
+\begin{enumerate}[leftmargin=2em]
+\item $\A^1$, $(x)$ versus $(x+1)$: $\overline Q_1^{(x+1)}-\overline Q_1^{(x)}=t\,\dd x\ne 0$ in $H^1(F^2/(2,t^2))$;
+\item $\A^2$, $(x,y)$ versus $(x+y,y)$: $\overline Q_1^{\sq_2}-\overline Q_1^{\sq_1}=t\,\dd(xy)\ne 0$;
+\item the curved chart $S$ of Section~\ref{sec:curved}, $(x,y)$ versus $(x+z,y)$: $\overline Q_1^{\sq_2}([\dd u])-\overline Q_1^{\sq_1}([\dd u])=t\,\dd\bigl(x(1+y)z\bigr)\ne 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) In $P^1=\Z[x_0,x_1]$, $(x_1-x_0)^2=\qint{2}\,g_2+t\,x_0(x_1-x_0)$ with $g_2=(x_1-x_0)(x_1-qx_0)/\qint{2}$. For $z:=t\bigl(g_2+x_0(x_1-x_0)\bigr)$, $\nabla_qz=t\,x_1\,\dd x_1-t\,x_0\,\dd x_0=\delta(t\,x\,\dd x)$ identically, so $\overline Q_1^{(x)}=t\,x\,\dd x$ (here $\delta(x)=0$). Passing to $u=x+1$ replaces $t\,x\,\dd x$ by $t\,u\,\dd u=t(x+1)\,\dd x$, so $\overline Q_1^{(x+1)}-\overline Q_1^{(x)}=t\,\dd x\ne 0$.
+
+(2) The multiplicativity-obstruction terms of the doubly framed envelope $D_{12}$ in \eqref{eq:nomult} are $tx$ on $\A^1$ and $txy$ on $\A^2$. Applying the exterior derivative $\dd$ to them gives the framing-shift classes: on $\A^1$, $\dd(tx)=t\,\dd x$, matching (1); on $\A^2$, $\dd(txy)=t\,\dd(xy)$. Hence $\overline Q_1^{\sq_2}-\overline Q_1^{\sq_1}=t\,\dd(xy)\ne 0$, since $\dd(xy)=y\,\dd x+x\,\dd y\not\equiv 0$ in $Z^1_{\dR}(\A^2_{\F_2})$.
+
+(3) Let $u=x+z$. The form $\dd u\in Z^1_{\dR}(S/2)$ lifts to $\theta_{\sq_i}(\dd u)=u_1-u_0$ with no higher $q$-divided power correction. By \eqref{eq:DIform}, $\overline Q_1^{\sq_i}([\dd u])=t\bigl(u\,\dd u+\dd(\delta_i(u))\bigr)$. Now $\delta_2(u)=0$, and by Proposition~\ref{prop:deltalifts}(1), $\delta_1(u)\equiv xz+z^3\pmod 2$. Since $z^2\equiv xy+z$ and $z^3\equiv xyz+z^2\pmod 2$, $xz+z^3\equiv xz+xyz+z^2\equiv x(1+y)z+z^2\pmod 2$, and $\dd(z^2)\equiv 0\pmod 2$. Hence the difference is $t\,\dd(\delta_1(u))=t\,\dd(x(1+y)z)$, with leading term $t\,x^2\,\dd y\ne 0$.
+\end{proof}
+
+\begin{remark}[Input from Petrov]\label{rem:petrov}
+The operation governing these classes is identified using: \lq\lq$P^0$ is Frobenius on a cosimplicial commutative $\F_p$-algebra.\rq\rq{} This is \cite[Proposition~3.14(2)]{Petrov} in v7 (\texttt{arXiv:2302.11389v7}); the introduction states it as Proposition~1.6. An analogous statement that $\mathrm{Sq}^0$ and $P^0$ are induced by Frobenius appears in \cite[Proposition~3.10(b)]{Primozic}.
+\end{remark}
+
+\subsection{Wagner's Theorem 6.10, Lemma 6.13 and Remark 6.14 at \texorpdfstring{$p=2$}{p=2}}\label{subsec:wagner}
+We refer to the printed numbering of \cite{Wku} (v1). The statements used were checked against the public text of \texttt{arXiv:2510.06057v1}.
+
+\subsubsection{Theorem 6.10 at $p=2$}
+Theorem~6.10 of \cite{Wku} states: for a framed smooth $A$-algebra $(S,\sq)$ as in Example~6.7, with $\ku_{S,\sq}:=\ku\otimes\Sph_{S,\sq}$,
+\[
+  \Sigma^{-2*}\gr^*_{\ev}\TC^-(\ku_{S,\sq}/\ku_A)\ \simeq\ \fil^\star_{\qHdg,\sq}q\Omega^*_{S/A,\sq}.
+\]
+Example~6.7 lifts an \'etale framing $\sq\colon A[x_1,\dots,x_n]\to S$ uniquely to an \'etale map $\Sph_A[x_1,\dots,x_n]\to\Sph_{S,\sq}$ of $\E_\infty$-ring spectra by \cite[Theorem~7.5.4.3]{HA}; this lift exists integrally at all primes, including $p=2$.
+
+\begin{theorem}\label{thm:610}
+Let $A$ be a $2$-torsion-free perfectly covered $\Lambda$-ring satisfying 4.18(A) of \cite{Wku} (for instance $A=\Z$), and $(S,\sq)$ a framed smooth $A$-algebra as in Example~6.7. Then Theorem~6.10 of \cite{Wku} holds at $p=2$, without assuming $2\in S^\times$ and without inputs stated for $p>2$.
+\end{theorem}
+
+\begin{proof}
+The printed proof of Theorem~6.10 has three steps.
+
+\emph{Step 1.} $\fil^\star_{\ev}\TC^-(\ku_{S,\sq}/\ku_A)\simeq\lim_\Delta\tau_{\ge 2\star}\TC^-(\ku_{S,\sq}/\ku_{P^\bullet})$, where $P=A[x_1,\dots,x_n]$ and $P^\bullet=P^{\otimes_A(\bullet+1)}$ is the \v{C}ech nerve of $A\to P$ (notation 6.12). This uses Proposition~3.11, Lemma~3.12, Corollary~3.19 and Lemma~4.24, all valid for all primes under 3.2($\E_2$) alone.
+
+\emph{Step 2.} Lemma~6.13 identifies $\pi_{2*}\TC^-(\ku_{S,\sq}/\ku_{P^\bullet})\cong\fil^\star_{\qHdg}q\widehat D^\bullet$. Lemma~6.13 applies Theorem~4.27 and Theorem~4.17 to the relative pairs $(P^m,S)$ for each $m\ge 0$. Here $P^m$ is a polynomial $\Lambda$-ring satisfying 4.18(A) (Example~6.1), and $P^m\to P\to S$ is a surjection followed by an \'etale map. Hence $S/p$ is already relatively semiperfect over $P^m$, and $\cL_{S/P^m}\simeq J^m/(J^m)^2[1]$ has Tor-amplitude in $[1,1]\subseteq[0,1]$. If $A$ is $2$-torsion-free, $S$ is $2$-torsion-free, being smooth over $A$. Thus $(P^m,S)$ satisfies 3.2($\E_1$) at $p=2$ with the trivial cover $\id\colon\widehat S_2\to\widehat S_2$, and hence satisfies both 4.18 and the $p=2$ addendum 4.18a($R_2$). Tracing the $p=2$ citations:
+\begin{itemize}[leftmargin=2em]
+\item Theorem~4.14 states that if $R$ satisfies 3.2($\E_1$), the conclusions of Theorem~4.8 hold at $p=2$ as well. Its proof replaces the $p>2$ input of Theorem~4.1 by Theorem~4.16 (an $S^1$-equivariant $\E_1$-equivalence for all primes), avoids Theorem~4.12 (which fails at $p=2$) because $R_\infty^\bullet/2$ is already relatively semiperfect, and proves Lemma~4.13 directly.
+\item Theorem~4.17 opens with \lq\lq Let us continue to fix a prime $p$ (with $p=2$ allowed)\rq\rq{} and applies to any $p$-quasi-lci $R$ satisfying 3.2($\E_1$) for the trivial cover.
+\item Lemma~4.29 assumes $2$ invertible in its main text, but treats the general case by splitting off the factor $p=2$ and using Lemma~4.13, which works at $p=2$ as long as 3.2($\E_1$) was chosen.
+\item Lemma~6.11 is proved for every prime using \cite[Lemma~16.10]{BS}, a lemma of Pridham, and $\Lambda$-ring identities.
+\end{itemize}
+Theorem~6.10 never applies Theorem~4.27 to the pair $(A,S)$.
+
+\emph{Step 3.} The bicomplex $\fil^\star qM^{\bullet,*}$ with $q$-derivatives $q\partial_x(\widetilde\gamma_q^d(x-y))=\widetilde\gamma_q^{d-1}(x-y)$, $q\partial_y(\widetilde\gamma_q^d(x-y))=-\widetilde\gamma_q^{d-1}(x-qy)$, the Poincar\'e lemma modulo $(q-1)$, and \cite[Tag 07L7]{Stacks} give $\fil^\star_{\qHdg,\sq}q\Omega^*_{S/A,\sq}\simeq\Tot(\fil^\star_{\qHdg}q\widehat D^\bullet)$. No hypothesis $2\in S^\times$ or $p>2$ enters.
+
+The places in \cite{Wku} where $2\in R^\times$ or $p>2$ enters are Theorem~1.2 ($2\in R^\times$), Theorems~4.1 and~4.8 ($p>2$), Theorem~4.12 ($p>2$), the $2\in R^\times$ branch of Lemma~4.29, and Examples~6.8 and~6.9 (Burklund quotient exponents). None of them lies on the proof path above at $p=2$.
+\end{proof}
+
+\subsubsection{The four arrows}
+The chain underlying Theorem~6.10, Lemma~6.13 and Remark~6.14 is
+\begin{equation}\label{eq:arrows}
+\begin{aligned}
+\Sigma^{-2*}\gr^*_{\ev,hS^1}\TC^-(\ku_{S,\sq}/\ku_A)
+&\xleftarrow{\ (1)\ }\Sigma^{-2*}\gr^*\Bigl(\lim_{\Delta}\tau_{\ge 2\star}\TC^-(\ku_{S,\sq}/\ku_{P^\bullet})\Bigr)\\
+&\xrightarrow{\ (2)\ }\lim_{\Delta}\pi_{2*}\TC^-(\ku_{S,\sq}/\ku_{P^\bullet})
+\xleftarrow{\ (3)\ }\lim_{\Delta}\fil^\star_{\qHdg}q\widehat D^\bullet\\
+&\xleftarrow{\ (4)\ }\fil^\star_{\qHdg,\sq}q\Omega^*_{S/A,\sq}.
+\end{aligned}
+\end{equation}
+
+\emph{Arrow (1).} By Example~6.7, $\Sph_{P^\bullet}\to\Sph_{S,\sq}$ is a cosimplicial diagram of $\E_\infty$-ring spectra integrally, so $\tau_{\ge 2\star}\TC^-(\ku_{S,\sq}/\ku_{P^\bullet})$ is a cosimplicial diagram in $\CAlg(\Fil(\Sp))$. Since $\CAlg(\Fil(\Sp))\to\Fil(\Sp)$ creates limits \cite[Corollary~3.2.2.5]{HA}, arrow (1) is an equivalence of filtered $\E_\infty$-ring spectra at all primes.
+
+\emph{Arrow (2).} $\gr^*\colon\Fil(\Sp)\to\mathrm{Gr}(\Sp)$ is symmetric monoidal and commutes with limits. Every term lies over $\gr^*_{\ev,hS^1}(\ku^{hS^1})\simeq\Sigma^{2*}\pi_{2*}(\ku^{hS^1})$, an algebra over $\gr^0(\tau_{\ge 2\star}\ku)\simeq H\Z$, hence $\Z$-linear. By the footnote in \S4.7 of \cite{Wku}, since everything is $\Z$-linear the double shearing $\Sigma^{2*}$ is symmetric monoidal: in $D(\Z)$ the Koszul sign on $\Sigma^{-2k}X_k\otimes\Sigma^{-2\ell}Y_\ell$ is $(-1)^{4k\ell}=+1$. Under $\Fil(D(\Z))\simeq\mathrm{Mod}_{\Z[t]}\mathrm{Gr}(D(\Z))$, each level is the static filtered commutative ring $\pi_{2*}\TC^-(\ku_{S,\sq}/\ku_{P^m})$.
+
+\emph{Arrow (4).} In the proof of Theorem~6.10, arrow (4) is a quasi-isomorphism of filtered cochain complexes. Remark~6.14 states that, as a consequence of Theorem~6.10, the filtered complex can be promoted to a filtered $\E_\infty$-algebra over $(q-1)^\star A[[q-1]]$, and to a filtered derived commutative algebra in the sense of \cite[Definition~4.3.4]{Raksit}. So Remark~6.14 defines the structure by transport across Theorem~6.10.
+
+\subsubsection{The bridge in arrow (3)}
+The printed statement of Lemma~6.13 asserts a canonical isomorphism of graded $\Z[\beta][[t]]\cong(q-1)^\star\Z[[q-1]]$-\emph{modules}. At $p=2$, Theorem~4.16 is only an $\E_1$-equivalence, so Theorem~4.14 constructs the comparison a priori as an $\E_0$-map. Although Theorem~4.17 concludes that the target is a filtered $\E_\infty$-algebra, the text does not write out that the isomorphism of Lemma~6.13 is multiplicative at $p=2$. The next proposition supplies this.
+
+\begin{proposition}[Static subring multiplicativity of Lemma 6.13 at $p=2$]\label{prop:static}
+Let $A$ be a torsion-free perfectly covered $\Lambda$-ring satisfying 4.18(A) of \cite{Wku} (in particular $A=\Z$), and $(S,\sq)$ a framed smooth $A$-algebra as in Example~6.7. Then the canonical bijection of Lemma~6.13,
+\[
+  \alpha^\bullet\colon\fil^\star_{\qHdg}q\widehat D^\bullet\xrightarrow{\ \cong\ }\pi_{2*}\TC^-(\ku_{S,\sq}/\ku_{P^\bullet}),
+\]
+is canonically an isomorphism of cosimplicial static filtered commutative rings over $(q-1)^\star A[[q-1]]$, hence an equivalence of cosimplicial filtered $\E_\infty$-algebras and of cosimplicial filtered derived commutative algebras, at all primes including $p=2$.
+\end{proposition}
+
+\begin{proof}
+Fix $m\ge 0$ and write $Q^m:=\fil^\star_{(\Hdg,q-1)}\bigl(\dR_{S/P^m}\otimes_\Z\Q\bigr)^\wedge_{\Hdg}[[q-1]]$.
+
+(1) \emph{Both sides are static filtered commutative rings.} By Example~6.7, $\Sph_{P^\bullet}\to\Sph_{S,\sq}$ is a cosimplicial diagram of $\E_\infty$-rings integrally. Hence $\TC^-(\ku_{S,\sq}/\ku_{P^\bullet})$ is a cosimplicial $\E_\infty$-ring concentrated in even degrees, and $\pi_{2*}\TC^-(\ku_{S,\sq}/\ku_{P^\bullet})$ is a cosimplicial static graded commutative ring. By 6.12(c)--(d), $\fil^\star_{\qHdg}q\widehat D^\bullet$ is a cosimplicial static filtered commutative subring of $Q^\bullet$.
+
+(2) \emph{Rationalization on $\pi_{2*}\TC^-$ is an injective ring homomorphism.} The $\E_\infty$-map $\ku\to\ku\otimes\Q\simeq\Q[\beta]$ induces a cosimplicial ring homomorphism
+\[
+  \rho^m\colon\pi_{2*}\TC^-(\ku_{S,\sq}/\ku_{P^m})\longrightarrow\pi_{2*}\TC^-(\ku_{S,\sq}\otimes\Q/\ku_{P^m}\otimes\Q)\cong Q^m .
+\]
+Since both filtrations are complete, injectivity of $\rho^m$ follows from injectivity on associated graded objects, i.e.\ of $\pi_{2*}\THH(\ku_{S,\sq}/\ku_{P^m})\to\pi_{2*}\THH(\ku_{S,\sq}\otimes\Q/\ku_{P^m}\otimes\Q)$. As in the proof of Theorem~4.17, checking modulo $\beta$ reduces by HKR to injectivity of $\Sigma^{-k}\Lambda^k\cL_{S/P^m}\to\Sigma^{-k}\Lambda^k\cL_{S/P^m}\otimes_\Z\Q$ for all $k\ge 0$. Since $P^m\to S$ is surjective up to an \'etale map between smooth $A$-algebras, $\Sigma^{-1}\cL_{S/P^m}\simeq J^m/(J^m)^2$ is a projective, hence flat, $S$-module. Since $A$ is torsion-free and $S$ is flat over $A$, $S$ is torsion-free, so every $\Sigma^{-k}\Lambda^k\cL_{S/P^m}$ is torsion-free. Thus $\rho^m$ is injective.
+
+(3) \emph{Compatibility with the inclusions into $Q^m$.} In the arithmetic fracture pullback square of Lemma~6.13, the bottom-left corner is $Q^m$, and $\alpha^m$ is constructed by the universal property of the pullback from the inclusion $\iota^m\colon\fil^\star_{\qHdg}q\widehat D^m\hookrightarrow Q^m$. Hence $\rho^m\circ\alpha^m=\iota^m$. For $x,y\in\fil^\star_{\qHdg}q\widehat D^m$,
+\[
+  \rho^m\bigl(\alpha^m(xy)\bigr)=\iota^m(xy)=\iota^m(x)\iota^m(y)=\rho^m\bigl(\alpha^m(x)\bigr)\rho^m\bigl(\alpha^m(y)\bigr)=\rho^m\bigl(\alpha^m(x)\alpha^m(y)\bigr),
+\]
+and $\rho^m(\alpha^m(1))=\iota^m(1)=1=\rho^m(1)$. Injectivity of $\rho^m$ gives $\alpha^m(xy)=\alpha^m(x)\alpha^m(y)$ and $\alpha^m(1)=1$.
+
+(4) \emph{Cosimpliciality and upgrades.} Every coface and codegeneracy commutes with $\iota^\bullet$ and $\rho^\bullet$, so $\alpha^\bullet$ is an isomorphism of cosimplicial static filtered commutative rings. The inclusion of static commutative rings into $\CAlg(D(\Z))$ and into $\DAlg_\Z$ is fully faithful, so $\alpha^\bullet$ is canonically an equivalence in $\mathrm{Fun}(\Delta,\CAlg(\Fil(D(\Z))))$ and in $\mathrm{Fun}(\Delta,\DAlg^{\fil}_{(q-1)^\star A[[q-1]]})$.
+\end{proof}
+
+\begin{corollary}[Remark 6.14 as a totalization at $p=2$]\label{cor:tot}
+Under the hypotheses of Proposition~\ref{prop:static}, the filtered $\E_\infty$-algebra (and filtered derived commutative algebra) structure of Remark~6.14 of \cite{Wku} on $\fil^\star_{\qHdg,\sq}q\Omega^*_{S/A,\sq}$ is canonically equivalent, at all primes including $p=2$, to the totalization $\lim_\Delta\fil^\star_{\qHdg}q\widehat D^\bullet$ of the static filtered commutative rings $\fil^\star_{\qHdg}q\widehat D^\bullet$.
+\end{corollary}
+
+\begin{proof}
+Combine arrow (1), arrow (2), Proposition~\ref{prop:static} for arrow (3), and the fact that $\CAlg(\Fil(D(\Z)))$ and $\DAlg^{\fil}$ create limits in $\Fil(D(\Z))$.
+\end{proof}
+
+\subsection{Consequences for framing dependence}\label{subsec:consequences}
+
+\begin{theorem}\label{thm:F2}
+Let $A$ be torsion-free satisfying 4.18(A) (e.g.\ $A=\Z$), and $S$ a smooth $A$-algebra with two framings $\sq_1,\sq_2$.
+\begin{enumerate}[leftmargin=2em]
+\item The unfiltered $\E_\infty$-algebras underlying Remark~6.14 for $\sq_1$ and $\sq_2$ are canonically equivalent, to all orders in $t$, with $2$ not inverted.
+\item At $p=2$, for each of the three framing pairs of Theorem~\ref{thm:F1}, the two filtered $\E_\infty$-algebra structures of Remark~6.14 admit no filtered $\E_2$-algebra equivalence congruent to $\id$ modulo $t$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Let $P_{12}=P_1\otimes_AP_2$ and let $P_{12}^\bullet\twoheadrightarrow S$ be its \v{C}ech nerve. The maps $P_i^\bullet\to P_{12}^\bullet$ induce cosimplicial commutative ring maps on unfiltered $(q-1)$-completed $q$-divided power envelopes, $q\widehat D^\bullet_{\sq_1}\to q\widehat D^\bullet_{12}\leftarrow q\widehat D^\bullet_{\sq_2}$. Passing to $\lim_\Delta$ gives maps of unfiltered $\E_\infty$-algebras. Each is a quasi-isomorphism: modulo $(q-1)$ it reduces to the framing-independent de Rham \v{C}ech nerve, and after $p$-completion this is \cite[Theorem~16.22]{BS}. By Corollary~\ref{cor:tot}, the unfiltered $\E_\infty$-algebra underlying Remark~6.14 is $\lim_\Delta q\widehat D^\bullet_{\sq}$, at all primes including $p=2$.
+
+(2) By Corollary~\ref{cor:tot}, the filtered structure of Remark~6.14 at $p=2$ is $\lim_\Delta\fil^\star_{\qHdg}q\widehat D^\bullet_{\sq}$. Reducing modulo $(2,t^2)$ gives a cosimplicial commutative $\F_2$-algebra. By Remark~\ref{rem:petrov}, $P^0$ acts by Frobenius, and the operation $\overline Q_1^{\sq_i}$ of \eqref{eq:DIform} on $H^1(F^2/(2,t^2))=t\cdot Z^1_{\dR}(S/2)$ is an invariant of the underlying filtered $\E_2$-structure, since $Q_1$ exists on every $\E_2$-algebra over $\F_2$. A filtered $\E_2$-equivalence $\equiv\id\pmod t$ would preserve the class $[\dd T]$ modulo $t$ and commute with $\overline Q_1$, so the differences computed in Theorem~\ref{thm:F1} would vanish, which they do not.
+\end{proof}
+
+This gives the hierarchy of Section~\ref{subsec:hierarchy}: no framing dependence for the unfiltered $\E_\infty$-structure or, at the module level on the cases treated, for filtered modules; framing dependence for the filtered $\E_2$-structure already on $\A^1$. Consistently, $D_{12}$ admits no multiplicative $q$-Hodge filtration at $k=2$ (Proposition~\ref{prop:nomult}).
+
+\section{Computational verification and reproducibility}\label{sec:comp}
+Five standalone scripts, written in pure Python~3 with the standard library only, accompany this paper in the directory \texttt{verifiers/}. Each runs with \texttt{python3 -I} from an empty directory, writes no files, and exits with code $0$ on success. They certify finite instances by exact symbolic arithmetic ($\Q(q)$, $\Z[q]$, or truncated $t$-series with rational coefficients); they do not replace the proofs above.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.40\textwidth}c@{}}
+\toprule
+Script & Certifies & Result \\
+\midrule
+\texttt{verify\_run90b\_qpd\_closure\_\allowbreak and\_neg\_control.py} & Integral homotopy of Theorem~\ref{thm:A} ($a+b\le 6$ on $\A^2$, $a\le 8$ on $\A^1$); formulas \eqref{eq:a2formulas}; cyclotomic congruences and B\'ezout witnesses; negative control $\Psi$; $\A^1$ \v{C}ech transport & 5/5 \\
+\texttt{verify\_run90c\_erratum.py} & Homotopy identity and $t\mid H$ on finite boxes; Lemma~\ref{lem:A}; first-order expansion; $p$-adic bounds for $p\in\{2,3,5\}$, $m\le 4$; B\'ezout and $\GL_2(\Z[q])$ reduction for $1\le a,b\le 16$; $1$-cell witness & 5/5 \\
+\texttt{verify\_run90d\_curved\_chart\_\allowbreak canonical.py} & $\delta$-lifts; naive Pochhammer failure; $c_{12}\bmod t^2$; finite checks $\bmod t^3$; curved \v{C}ech transport; flat specialization & 6/6 \\
+\texttt{verify\_run90e\_rem614\_tot.py} & Double-shearing signs; cup-one identities mod $2$; $q$-divided power cocycles; $\A^1/\A^2$ framing differences & 4/4 \\
+\texttt{verify\_run90f\_wagner\_p2\_audit.py} & Dependency graph of Theorem~\ref{thm:610}; rational-embedding mechanism on $\A^1,\A^2$; the three cochains of Theorem~\ref{thm:F1} & 3/3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+SHA-256 digests:
+\begin{center}
+\scriptsize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Script & SHA-256 \\
+\midrule
+\texttt{verify\_run90b\_qpd\_closure\_and\_neg\_control.py} & \texttt{ca990ddf5c6e9954fcfe8177f629a7d64dee90cb6f2af56b59a43274c2a53fd0} \\
+\texttt{verify\_run90c\_erratum.py} & \texttt{ab16e5633badfba6ff43ca1a1c1f493b9128857c6901bfdcdaca2c991cb6192f} \\
+\texttt{verify\_run90d\_curved\_chart\_canonical.py} & \texttt{318ee358f83a69ffca05de3c93c264f96edaafcef06c14bdacfc1f8ec43245a1} \\
+\texttt{verify\_run90e\_rem614\_tot.py} & \texttt{f5915431ffc6a2ca42ae03cbadfabe1a4005316e25f0968bcd2f8896d9e59a8a} \\
+\texttt{verify\_run90f\_wagner\_p2\_audit.py} & \texttt{4b9be081d176d5a52e23b4e63355fac9207a45925e38bf338fc8931cf2541a58} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The script \texttt{verify\_run90f\_wagner\_p2\_audit.py} has a built-in negative control: \texttt{python3 -I verify\_run90f\_wagner\_p2\_audit.py -{}-perturb} inserts a forbidden dependency and exits with code $1$. The other scripts have no perturbation switch. The file names retain internal labels of the working notes from which they came; these labels have no mathematical meaning. The shell script \texttt{run\_all\_verifiers.sh} runs all five from fresh temporary directories and checks the negative control.
+
+Two caveats. The output of \texttt{verify\_run90d\_curved\_chart\_canonical.py} describes its modulo-$t^2$ check as showing \lq\lq zero phantom\rq\rq; as explained in Remark~\ref{rem:canonicality}, the $\Ext^1$ components are not controlled by the checks recorded in the audited sources, and canonicality modulo $t^2$ remains open. The dependency-graph check is a check of an encoded graph, not a reading of the source text.
+
+\begin{thebibliography}{BMS}
+
+\bibitem{BS} B.~Bhatt and P.~Scholze, \emph{Prisms and prismatic cohomology}, Ann.\ of Math.\ \textbf{196} (2022), 1135--1275; \href{https://arxiv.org/abs/1905.08229}{arXiv:1905.08229}.
+
+\bibitem{BMS} B.~Bhatt, M.~Morrow and P.~Scholze, \emph{Integral $p$-adic Hodge theory}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{128} (2018), 219--397; \href{https://arxiv.org/abs/1602.03148}{arXiv:1602.03148}.
+
+\bibitem{HA} J.~Lurie, \emph{Higher Algebra}, available at \url{https://www.math.ias.edu/~lurie/}. Theorem~7.5.4.3 and Corollary~3.2.2.5.
+
+\bibitem{MW} S.~Meyer and F.~Wagner, \href{https://arxiv.org/abs/2410.23115}{arXiv:2410.23115}, v3.
+
+\bibitem{Petrov} A.~Petrov, \emph{Non-decomposability of the de Rham complex and non-semisimplicity of the Sen operator}, \href{https://arxiv.org/abs/2302.11389}{arXiv:2302.11389}, v7. Proposition~3.14(2) and Proposition~1.6.
+
+\bibitem{Primozic} E.~Primo\v{z}i\v{c}, \href{https://arxiv.org/abs/2010.04149}{arXiv:2010.04149}. Proposition~3.10(b).
+
+\bibitem{Raksit} A.~Raksit, \emph{Hochschild homology and the derived de Rham complex revisited}, \href{https://arxiv.org/abs/2007.02576}{arXiv:2007.02576}.
+
+\bibitem{Stacks} The Stacks Project Authors, \emph{The Stacks Project}, \url{https://stacks.math.columbia.edu}. Tags 091N, 091V, 07L7.
+
+\bibitem{Wglobal} F.~Wagner, \emph{The global $q$-de Rham complex}, 2024 note.
+
+\bibitem{Wqh} F.~Wagner, \emph{$q$-Hodge complexes over the Habiro ring}, \href{https://arxiv.org/abs/2510.04782}{arXiv:2510.04782}, v2.
+
+\bibitem{Wku} F.~Wagner, \emph{$q$-de Rham cohomology and topological Hochschild homology over $\mathrm{ku}$}, \href{https://arxiv.org/abs/2510.06057}{arXiv:2510.06057}, v1.
+
+\end{thebibliography}
+
+\end{document}

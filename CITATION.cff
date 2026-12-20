@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Framing Dependence, Canonical Comparisons, and Multiplicative Obstructions in Integral q-de Rham Cohomology at p = 2"
+type: software
+authors:
+  - family-names: "Kallman"
+    given-names: "Benjamin Banker"
+    email: "0x888.art@gmail.com"
+version: "1.0.0"
+date-released: "2026-12-20"
+license: CC-BY-4.0
+abstract: >-
+  Integral q-de Rham and q-Hodge complexes at p = 2: integral shear and
+  translation comparisons, integral filtered 0-cell uniqueness on coordinate
+  affine space, an all-orders rational shear homotopy with uniform p-adic
+  bounds, chain-level 1-cell ambiguity, curved-chart comparisons, filtered
+  Cech framing obstructions, and an audit of Wagner's Theorem 6.10, Lemma
+  6.13 and Remark 6.14 at p = 2, with standalone pure-Python verifiers.
+keywords:
+  - q-de Rham cohomology
+  - q-Hodge complexes
+  - prismatic cohomology
+  - framing dependence
+  - p = 2
+preferred-citation:
+  type: unpublished
+  title: "Framing Dependence, Canonical Comparisons, and Multiplicative Obstructions in Integral q-de Rham Cohomology at p = 2"
+  authors:
+    - family-names: "Kallman"
+    given-names: "Benjamin Banker"
+    email: "0x888.art@gmail.com"
+  year: 2026
