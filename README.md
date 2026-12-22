@@ -6,13 +6,13 @@ Preprint and reproducibility bundle. Author: **Benjamin Banker Kallman** (`0x888
 
 | Item | Value |
 |---|---|
-| DOI | [10.5281/zenodo.25451504](https://doi.org/10.5281/zenodo.25451504) |
-| Zenodo record | https://zenodo.org/records/25451504 |
+| v1.1.0 DOI | [10.5281/zenodo.25513420](https://doi.org/10.5281/zenodo.25513420) |
+| Zenodo record (v1.1.0) | https://zenodo.org/records/25513420 |
 | Concept DOI (all versions) | [10.5281/zenodo.25451503](https://doi.org/10.5281/zenodo.25451503) |
 
 ## Version history
 
-- **v1.1.0 (December 21, 2026):** Added a full AI Disclosure Statement prior to the bibliography and set `\address{Independent researcher}` in the author block. All mathematical statements, proofs, theorem numbering, and verification scripts are unchanged from v1.0.0.
+- **v1.1.0 (December 21, 2026):** Added a full AI Disclosure Statement prior to the bibliography and set `\address{Independent researcher}` in the author block (Zenodo DOI [10.5281/zenodo.25513420](https://doi.org/10.5281/zenodo.25513420)). All mathematical statements, proofs, theorem numbering, and verification scripts are unchanged from v1.0.0.
 - **v1.0.0 (December 20, 2026):** Initial public release (Zenodo DOI [10.5281/zenodo.25451504](https://doi.org/10.5281/zenodo.25451504)).
 
 ## Abstract
