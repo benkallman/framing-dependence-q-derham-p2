@@ -65,7 +65,7 @@
 \title[Framing dependence in integral $q$-de Rham cohomology at $p=2$]{Framing Dependence, Canonical Comparisons, and Multiplicative Obstructions in Integral $q$-de Rham Cohomology at $p = 2$}
 
 \author{Benjamin Banker Kallman}
-% \address{}
+\address{Independent researcher}
 \email{0x888.art@gmail.com}
 
 \date{December 20, 2026}
@@ -1036,6 +1036,12 @@ Script & SHA-256 \\
 The script \texttt{verify\_run90f\_wagner\_p2\_audit.py} has a built-in negative control: \texttt{python3 -I verify\_run90f\_wagner\_p2\_audit.py -{}-perturb} inserts a forbidden dependency and exits with code $1$. The other scripts have no perturbation switch. The file names retain internal labels of the working notes from which they came; these labels have no mathematical meaning. The shell script \texttt{run\_all\_verifiers.sh} runs all five from fresh temporary directories and checks the negative control.
 
 Two caveats. The output of \texttt{verify\_run90d\_curved\_chart\_canonical.py} describes its modulo-$t^2$ check as showing \lq\lq zero phantom\rq\rq; as explained in Remark~\ref{rem:canonicality}, the $\Ext^1$ components are not controlled by the checks recorded in the audited sources, and canonicality modulo $t^2$ remains open. The dependency-graph check is a check of an encoded graph, not a reading of the source text.
+
+% ============================================================================
+\section*{AI Disclosure Statement}
+% ============================================================================
+
+AI research assistants were used extensively in the production of this preprint: for mathematical exploration, for algebraic and symbolic computation, for literature search and the checking of citations against primary sources, for proof checking and audits of earlier drafts, and for drafting and \LaTeX{} typesetting of the manuscript. The finite symbolic checks are reproduced by the standalone pure-Python verification scripts described in Section~\ref{sec:comp}. The author reviewed the mathematical content and takes full responsibility for all statements, proofs, computations, and citations in this paper.
 
 \begin{thebibliography}{BMS}
 

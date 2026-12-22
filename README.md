@@ -1,6 +1,6 @@
 # Framing Dependence, Canonical Comparisons, and Multiplicative Obstructions in Integral q-de Rham Cohomology at p = 2
 
-Preprint and reproducibility bundle. Author: **Benjamin Banker Kallman** (`0x888.art@gmail.com`). Date: December 20, 2026.
+Preprint and reproducibility bundle. Author: **Benjamin Banker Kallman** (`0x888.art@gmail.com`). Version 1.1.0. Date: December 21, 2026 (v1.0.0: December 20, 2026).
 
 ## Permanent identifier (Zenodo)
 
@@ -9,6 +9,11 @@ Preprint and reproducibility bundle. Author: **Benjamin Banker Kallman** (`0x888
 | DOI | [10.5281/zenodo.25451504](https://doi.org/10.5281/zenodo.25451504) |
 | Zenodo record | https://zenodo.org/records/25451504 |
 | Concept DOI (all versions) | [10.5281/zenodo.25451503](https://doi.org/10.5281/zenodo.25451503) |
+
+## Version history
+
+- **v1.1.0 (December 21, 2026):** Added a full AI Disclosure Statement prior to the bibliography and set `\address{Independent researcher}` in the author block. All mathematical statements, proofs, theorem numbering, and verification scripts are unchanged from v1.0.0.
+- **v1.0.0 (December 20, 2026):** Initial public release (Zenodo DOI [10.5281/zenodo.25451504](https://doi.org/10.5281/zenodo.25451504)).
 
 ## Abstract
 
@@ -68,8 +73,8 @@ The verifiers certify finite instances with exact arithmetic. They do not replac
 
 | File | SHA-256 |
 |---|---|
-| framing_dependence_q_derham_p2.tex | 814cb554fec41dfa139d08b6adccd84caae1b02f1c3827781a678491c9df54db |
-| framing_dependence_q_derham_p2.pdf | c4bd19a6cc58177c3150a72ed5272184cf1e0288588a79f17e67db083f85e80b |
+| framing_dependence_q_derham_p2.tex | 91b1f293bbb52ca8b368fe99651de8350e9c4be21443ff28cd79e743362f1e27 |
+| framing_dependence_q_derham_p2.pdf | 5a8c46864b62f75ebc2496fc1a2f339c342d9c1836e959d13a6c2f4ab92a3911 |
 | run_all_verifiers.sh | 4a2d4e92a14c135fe19d648e24572c476df416b48931f918e7f04941e7e7d6af |
 | verifiers/verify_run90b_qpd_closure_and_neg_control.py | ca990ddf5c6e9954fcfe8177f629a7d64dee90cb6f2af56b59a43274c2a53fd0 |
 | verifiers/verify_run90c_erratum.py | ab16e5633badfba6ff43ca1a1c1f493b9128857c6901bfdcdaca2c991cb6192f |

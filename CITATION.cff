@@ -6,17 +6,18 @@ authors:
   - family-names: "Kallman"
     given-names: "Benjamin Banker"
     email: "0x888.art@gmail.com"
-version: "1.0.0"
-date-released: "2026-12-20"
-doi: "10.5281/zenodo.25451504"
-url: "https://zenodo.org/records/25451504"
+version: "1.1.0"
+date-released: "2026-12-21"
+doi: "10.5281/zenodo.25451503"
+url: "https://doi.org/10.5281/zenodo.25451503"
+repository-code: "https://github.com/benkallman/framing-dependence-q-derham-p2"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25451504"
-    description: "Zenodo DOI for version 1.0.0"
   - type: doi
     value: "10.5281/zenodo.25451503"
     description: "Zenodo concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25451504"
+    description: "Zenodo DOI for version 1.0.0"
 license: CC-BY-4.0
 abstract: >-
   Integral q-de Rham and q-Hodge complexes at p = 2: integral shear and
@@ -39,5 +40,5 @@ preferred-citation:
       given-names: "Benjamin Banker"
       email: "0x888.art@gmail.com"
   year: 2026
-  doi: "10.5281/zenodo.25451504"
-  url: "https://zenodo.org/records/25451504"
+  doi: "10.5281/zenodo.25451503"
+  url: "https://doi.org/10.5281/zenodo.25451503"
